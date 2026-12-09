@@ -40,13 +40,14 @@
 .signature { width: min(18rem, 60%); height: auto; display: block; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.6rem; padding: 1rem 0; border-top: 1px solid var(--floral); border-bottom: 1px solid var(--floral); }
 .facts > div { display: grid; gap: 0.3rem; align-content: start; }
-.facts span:first-child { font-size: 0.75rem; font-style: italic; opacity: 0.6; }
-.facts span + span, .facts a { font-size: 0.8rem; line-height: 1.5; }
+.facts span:first-child { font-size: 0.8rem; font-style: italic; opacity: 0.75; }
+.facts span + span, .facts a { font-size: 0.95rem; line-height: 1.5; }
 .facts a { text-transform: uppercase; }
 .facts a:hover { color: var(--vanilla); }
 .skills { display: grid; gap: 1.6rem; }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2.4rem; }
 .skills-grid > div { display: grid; gap: 0.6rem; align-content: start; }
+.about-main p, .about-side p { max-width: 66ch; }
 
 /* ---------- Works index ---------- */
 .works-tail { position: sticky; top: 0; z-index: 1; display: grid; justify-items: center; background: var(--ink); }
@@ -56,14 +57,14 @@
 .works-list { flex: 2; min-width: 0; display: grid; }
 .work-row { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) minmax(0, 13rem) 3.2rem; column-gap: 1.6rem; align-items: start; padding: 1.2rem 0; border-bottom: 1px solid rgba(252, 249, 238, 0.15); color: var(--floral); transition: opacity 0.3s ease; }
 .works-list.is-hovering .work-row:not(.work-th):not(.is-hover) { opacity: 0.35; }
-.work-th { padding: 0 0 0.8rem; font-size: 0.7rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.45); }
-.work-num { font-size: 0.8rem; padding-top: 0.55rem; color: rgba(252, 249, 238, 0.45); }
+.work-th { padding: 0 0 0.8rem; font-size: 0.7rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.7); }
+.work-num { font-size: 0.8rem; padding-top: 0.55rem; color: rgba(252, 249, 238, 0.7); }
 .work-main { display: grid; gap: 0.4rem; min-width: 0; }
-.work-outcome { font-size: 0.8rem; line-height: 1.5; color: rgba(252, 249, 238, 0.75); }
-.work-inline { display: none; font-size: 0.7rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.6); }
+.work-outcome { font-size: 0.95rem; line-height: 1.5; color: rgba(252, 249, 238, 0.75); }
+.work-inline { display: none; font-size: 0.75rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.75); }
 .work-disc { display: grid; gap: 0.3rem; padding-top: 0.55rem; min-width: 0; }
 .work-disc span:first-child { font-size: 0.8rem; text-transform: uppercase; }
-.work-disc span + span { font-size: 0.75rem; line-height: 1.4; color: rgba(252, 249, 238, 0.6); }
+.work-disc span + span { font-size: 0.85rem; line-height: 1.4; color: rgba(252, 249, 238, 0.75); }
 .work-th .work-disc, .work-th .work-year { padding-top: 0; }
 .work-year { font-size: 0.8rem; padding-top: 0.55rem; text-align: right; }
 .works-preview { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.8rem; cursor: pointer; }
@@ -72,7 +73,7 @@
 .preview-frame { position: relative; flex: 1; min-height: 20rem; overflow: hidden; }
 .preview-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s ease 0.12s; }
 .preview-frame img.is-active { opacity: 1; }
-.preview-label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.7rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.6); }
+.preview-label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.75rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.75); }
 
 /* ---------- Contact card ---------- */
 .contact { position: relative; z-index: 2; margin-top: -14vh; background: var(--vanilla); color: var(--ink); clip-path: polygon(0 0, 100% 12vh, 100% 100%, 0 100%); display: grid; justify-items: center; }
@@ -93,20 +94,20 @@
 .project-meta { margin: 0 0 1.2rem; opacity: 0.7; }
 .tension { margin: 2.4rem 0 0; font-size: 1.6rem; line-height: 1.25; text-transform: uppercase; text-align: left; text-wrap: balance; }
 .data-row { padding: 0.8rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); display: grid; gap: 0.6rem; }
-.data-row > div { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.75rem; }
-.data-row span:first-child { opacity: 0.5; font-style: italic; min-width: 4.5rem; }
+.data-row > div { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.85rem; }
+.data-row span:first-child { opacity: 0.7; font-style: italic; min-width: 4.5rem; }
 .type-row span:first-child { min-width: 7.5rem; }
 .project-header .data-row { margin-top: 2.4rem; padding: 1rem 0; }
 .project-body { padding: 3.2rem var(--side) 8rem; }
 .project-columns { display: flex; align-items: flex-start; gap: 1.6rem; }
 .project-gallery { flex: 2; min-width: 0; display: grid; gap: 4.8rem; }
 .phase { display: grid; gap: 1.6rem; min-width: 0; }
-.phase-label { opacity: 0.5; }
+.phase-label { opacity: 0.7; }
 .phase-text.is-outcome { text-align: left; }
 .project-gallery .phase-label { display: none; }
 .block { margin: 0; display: grid; gap: 0.6rem; min-width: 0; }
 .block > img { width: 100%; height: auto; display: block; }
-.block figcaption { font-size: 0.75rem; opacity: 0.6; }
+.block figcaption { font-size: 0.85rem; opacity: 0.75; }
 .img-row { display: flex; align-items: flex-start; gap: 1.6rem; min-width: 0; }
 .img-row.is-cropped img { aspect-ratio: 4 / 3; object-fit: cover; }
 .img-row img { flex: 1; min-width: 0; width: 100%; height: auto; display: block; }
@@ -127,9 +128,9 @@
 .project-info { flex: 1; min-width: 0; position: sticky; top: 8vh; display: grid; gap: 2rem; }
 .story-block { display: grid; gap: 0.5rem; }
 .findings { display: grid; gap: 0.4rem; margin-top: 0.6rem; }
-.findings-label { font-size: 0.75rem; font-style: italic; opacity: 0.5; }
-.finding { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.4rem; font-size: 0.75rem; line-height: 1.5; }
-.finding span:first-child { opacity: 0.5; }
+.findings-label { font-size: 0.8rem; font-style: italic; opacity: 0.7; }
+.finding { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.4rem; font-size: 0.9rem; line-height: 1.55; }
+.finding span:first-child { opacity: 0.7; }
 .narrow-only { display: none; }
 .project-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; background: var(--paper); padding: 1.2rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; border-top: 1px solid rgba(17, 14, 3, 0.12); }
 .project-footer a { font-size: 0.75rem; }
