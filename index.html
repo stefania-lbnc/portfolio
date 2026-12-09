@@ -44,10 +44,17 @@
 <footer id="siteFooter" class="site-footer">
   <a href="#top" data-fe>Home</a>
   <a href="#about" data-fe>Manifesto</a>
-  <span data-fe class="footer-chevron" aria-hidden="true">⌄</span>
+  <button type="button" id="footerNext" data-fe class="footer-chevron" aria-label="Next section" aria-controls="mobileMenu"><span class="fc-arrow" aria-hidden="true">⌄</span><span class="fc-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <a href="#projects" data-fe>Works</a>
   <a href="#contact" data-fe>Contact</a>
 </footer>
+
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menu" aria-hidden="true">
+  <a class="menu" href="#top">Home</a>
+  <a class="menu" href="#about">Manifesto</a>
+  <a class="menu" href="#projects">Works</a>
+  <a class="menu" href="#contact">Contact</a>
+</nav>
 
 <div id="heroPin" class="hero-pin">
   <div id="top" class="hero-stage">
@@ -107,19 +114,9 @@
       </div>
       <div class="works-cols">
         <div class="works-list">
-          <div class="work-row work-th" aria-hidden="true"><span>No.</span><span>Project · outcome</span><span class="work-disc">Discipline · client</span><span class="work-year">Year</span></div>
-      <a class="work-row" href="magazine.html" data-i="0">
-        <span class="work-num">01</span>
-        <span class="work-main">
-          <span class="areas">A.D.E. Magazine</span>
-          <span class="work-outcome">Redesign carried through four+ published issues.</span>
-          <span class="work-inline">Editorial · 2021</span>
-        </span>
-        <span class="work-disc"><span>Editorial</span><span>Egyptian Academy in Rome</span></span>
-        <span class="work-year">2021</span>
-      </a>
-      <a class="work-row" href="blindex.html" data-i="1">
-        <span class="work-num">02</span>
+          <div class="work-row work-th" aria-hidden="true"><span>Project · outcome</span><span class="work-disc">Discipline · client</span><span class="work-year">Year</span></div>
+      <a class="work-row" href="blindex.html" data-i="0">
+        <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/blindex.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Blindex</span>
           <span class="work-outcome">Approved by the client — launch pending.</span>
@@ -128,8 +125,18 @@
         <span class="work-disc"><span>Brand identity</span><span>Blindex S.p.A. · Commission</span></span>
         <span class="work-year">2026</span>
       </a>
+      <a class="work-row" href="magazine.html" data-i="1">
+        <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/magazine.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
+        <span class="work-main">
+          <span class="areas">A.D.E. Magazine</span>
+          <span class="work-outcome">Redesign carried through four+ published issues.</span>
+          <span class="work-inline">Editorial · 2021</span>
+        </span>
+        <span class="work-disc"><span>Editorial</span><span>Egyptian Academy in Rome</span></span>
+        <span class="work-year">2021</span>
+      </a>
       <a class="work-row" href="equipe.html" data-i="2">
-        <span class="work-num">03</span>
+        <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/equipe.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Equipe</span>
           <span class="work-outcome">Identity in use since 2023.</span>
@@ -139,7 +146,7 @@
         <span class="work-year">2023</span>
       </a>
       <a class="work-row" href="lope.html" data-i="3">
-        <span class="work-num">04</span>
+        <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/lope.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">LØPE</span>
           <span class="work-outcome">Case study with an interactive Figma prototype.</span>
@@ -149,7 +156,7 @@
         <span class="work-year">2022</span>
       </a>
       <a class="work-row" href="terraviva.html" data-i="4">
-        <span class="work-num">05</span>
+        <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/terraviva.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Terraviva</span>
           <span class="work-outcome">Contest entry.</span>
@@ -159,7 +166,7 @@
         <span class="work-year">2024</span>
       </a>
       <a class="work-row" href="iccrom.html" data-i="5">
-        <span class="work-num">06</span>
+        <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/iccrom.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">ICCROM</span>
           <span class="work-outcome">Printed and used at the event.</span>
@@ -169,7 +176,7 @@
         <span class="work-year">2018</span>
       </a>
       <a class="work-row" href="frimm.html" data-i="6">
-        <span class="work-num">07</span>
+        <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/frimm.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Frimm</span>
           <span class="work-outcome">In use across the agency's branch network.</span>
@@ -179,17 +186,17 @@
         <span class="work-year">2017</span>
       </a>
         </div>
-        <a id="worksPreview" class="works-preview" href="magazine.html" tabindex="-1" aria-hidden="true">
+        <a id="worksPreview" class="works-preview" href="blindex.html" tabindex="-1" aria-hidden="true">
           <div class="preview-frame">
-            <img width="1800" height="1200" src="assets/magazine/magazine-01.jpg" alt="" data-i="0" class="is-active">
-            <img width="1385" height="1801" src="assets/blindex/blindex-BC01.webp" alt="" data-i="1" loading="lazy">
+            <img width="1385" height="1801" src="assets/blindex/blindex-BC01.webp" alt="" data-i="0" class="is-active">
+            <img width="1800" height="1200" src="assets/magazine/magazine-01.jpg" alt="" data-i="1" loading="lazy">
             <img width="1200" height="1800" src="assets/equipe/equipe-BC01.webp" alt="" data-i="2" loading="lazy">
             <img width="1800" height="1800" src="assets/lope/lope-01-iphone-stones.jpg" alt="" data-i="3" loading="lazy">
             <img width="1924" height="2874" src="assets/terraviva/terraviva-preview-v2.webp" alt="" data-i="4" loading="lazy">
             <img width="5098" height="3379" src="assets/iccrom/iccrom-og-poster.jpg" alt="" data-i="5" loading="lazy">
             <img width="1800" height="1200" src="assets/frimm/frimm-02-brochure.webp" alt="" data-i="6" loading="lazy">
           </div>
-          <div class="preview-label"><span id="previewLabel">01 — A.D.E. Magazine</span><span class="preview-cta">View project →</span></div>
+          <div class="preview-label"><span id="previewLabel">Blindex</span><span class="preview-cta">View project →</span></div>
         </a>
       </div>
     </section>
@@ -204,7 +211,7 @@
       </div>
       <a class="contact-mail" href="mailto:lobiancostefania@gmail.com">lobiancostefania@<wbr>gmail.com</a>
       <div class="contact-row">
-        <button type="button" id="copyEmail" class="copy-btn">Copy email</button>
+        <button type="button" id="copyEmail" class="copy-btn" aria-live="polite">Copy email</button>
         <div class="contact-links">
           <a href="assets/Stefania%20Lo%20Bianco%20Resume.pdf" target="_blank">Résumé (PDF) ↓</a>
           <a href="https://www.linkedin.com/in/stefania-lo-bianco/" target="_blank" rel="noopener">LinkedIn ↗</a>

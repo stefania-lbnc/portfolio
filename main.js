@@ -11,6 +11,7 @@
   var markerLeft = $('markerLeft'), markerRight = $('markerRight'), sweep = $('sweepLine');
   var s1 = $('heroSlide1'), s2 = $('heroSlide2'), card = $('contact'), tail = $('worksTail');
   var footerEls = document.querySelectorAll('#siteFooter [data-fe]');
+  var footerBox = document.getElementById('siteFooter');
 
   function geo() {
     var top = trackLeft.offsetTop, h = trackLeft.getBoundingClientRect().height;
@@ -54,6 +55,7 @@
       el.style.color = r.top + r.height / 2 > edgeY(r.left + r.width / 2) ? LIGHT : DARK;
     });
     frame.style.color = pct > 0.5 ? LIGHT : DARK;
+    footerBox.classList.remove('is-banded', 'is-banded-light');
   }
 
   function afterHero() {
@@ -74,6 +76,12 @@
       e.style.color = r.top + r.height / 2 > cardEdge(r.left + r.width / 2) ? DARK : LIGHT;
     });
     frame.style.color = g.top + g.h / 2 > cardEdge(iw / 2) ? DARK : LIGHT;
+    // Dark band behind the footer while it sits over the dark sections, so text never runs under the links
+    // Band behind the footer: ink over the dark sections, vanilla once the contact card fully covers it,
+    // none while the card's diagonal edge crosses the footer
+    var ft = footerBox.getBoundingClientRect().top;
+    footerBox.classList.toggle('is-banded', ct >= ft);
+    footerBox.classList.toggle('is-banded-light', cardEdge(iw) <= ft);
   }
 
   function onScroll() {
@@ -85,7 +93,7 @@
   function measure() { tail.style.top = Math.min(0, window.innerHeight - tail.offsetHeight) + 'px'; }
 
   // Intro: hold, then sweep once. Any input hands control back to the visitor.
-  var HOLD = 2600, SWEEP = 1100, start = null;
+  var HOLD = 1200, SWEEP = 1100, start = null;
   var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   var embedded = window.name === 'pt-frame';
   var took = reduced || window.scrollY > 0 || !!location.hash || !!window.__ptArrived || embedded;
@@ -131,7 +139,7 @@
       list.classList.add('is-hovering');
       row.classList.add('is-hover');
       imgs.forEach(function (im, k) { im.classList.toggle('is-active', k === i); });
-      label.textContent = String(i + 1).padStart(2, '0') + ' — ' + row.querySelector('.areas').textContent;
+      label.textContent = row.querySelector('.areas').textContent;
       preview.setAttribute('href', row.getAttribute('href'));
       current = row;
       if (window.PageTransition) window.PageTransition.prefetch(row.getAttribute('href'));
@@ -157,9 +165,27 @@
 
   // Footer: glide to each section so the hero and the frame move along with it
   var afterHeroEl = document.querySelector('.after-hero'), wrapEl = document.querySelector('.after-hero > .wrap');
+  // Manifesto: stop where its label sits fully below the trailing wedge of the hero,
+  // at any screen size (the wedge is taller on wide screens)
+  function aboutY() {
+    var ih = window.innerHeight, iw = window.innerWidth, g = geo();
+    var label = document.querySelector('#about h2');
+    var aboutTop = $('about').getBoundingClientRect().top + window.scrollY;
+    var lx = label.getBoundingClientRect().left;
+    var pinEnd = heroPin.offsetTop + heroPin.offsetHeight;
+    var c = 0.05 * ih, h = -(g.h / 4);
+    var el = ((c - h) / ih) * 100, er = ((c + h) / ih) * 100;
+    for (var off = 64; off <= ih * 0.5; off += 4) {
+      var y = aboutTop - off, p = clamp01((y - pinEnd) / (ih * 0.4));
+      var l = lerp(el, -15, p), r = lerp(er, -15, p);
+      var edge = (l + (r - l) * lx / iw) / 100 * ih;
+      if (off >= edge + 24) return y;
+    }
+    return aboutTop - 64;
+  }
   function targetY(hash) {
     if (hash === '#top') return 0;
-    if (hash === '#about') return $('about').getBoundingClientRect().top + window.scrollY - 64;
+    if (hash === '#about') return aboutY();
     if (hash === '#projects') return afterHeroEl.offsetTop + wrapEl.offsetTop + wrapEl.offsetHeight;
     if (hash === '#contact') return afterHeroEl.offsetTop + card.offsetTop + window.innerHeight * 0.12;
     return null;
@@ -188,6 +214,62 @@
       glide = requestAnimationFrame(step);
       return true;
   }
+  // Footer arrow: glide to the next section; past the last one it turns up and goes back to the top
+  var nextBtn = $('footerNext'), ORDER = ['#about', '#projects', '#contact'];
+  function nextHash() {
+    var y = window.scrollY + 8, max = document.documentElement.scrollHeight - window.innerHeight;
+    for (var i = 0; i < ORDER.length; i++) if (Math.min(targetY(ORDER[i]), max) > y) return ORDER[i];
+    return '#top';
+  }
+  // Below 720px the same button opens the menu panel instead
+  var menu = $('mobileMenu'), small = window.matchMedia('(max-width: 720px)');
+  function menuOpen() { return menu.classList.contains('is-open'); }
+  function setMenu(open) {
+    // Panel takes the opposite tone of the page behind it, like the rest of the site
+    if (open) {
+      var dark = frame.style.color === DARK || frame.style.color === 'rgb(17, 14, 3)';
+      menu.classList.toggle('is-dark', dark);
+      footerBox.classList.toggle('menu-dark', dark);
+    }
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    footerBox.classList.toggle('menu-open', open);
+    nextBtn.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    syncArrow();
+    if (open) menu.querySelector('a').focus();
+  }
+  function syncArrow() {
+    if (small.matches) {
+      nextBtn.classList.remove('is-up');
+      nextBtn.setAttribute('aria-expanded', menuOpen() ? 'true' : 'false');
+      nextBtn.setAttribute('aria-label', menuOpen() ? 'Close menu' : 'Open menu');
+      return;
+    }
+    nextBtn.removeAttribute('aria-expanded');
+    var up = nextHash() === '#top';
+    nextBtn.classList.toggle('is-up', up);
+    nextBtn.setAttribute('aria-label', up ? 'Back to top' : 'Next section');
+  }
+  nextBtn.addEventListener('click', function () {
+    if (small.matches) setMenu(!menuOpen());
+    else glideTo(nextHash());
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      setMenu(false);
+      glideTo(a.getAttribute('href'));
+    });
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuOpen()) { setMenu(false); nextBtn.focus(); }
+  });
+  var onSmallChange = function () { if (!small.matches && menuOpen()) setMenu(false); syncArrow(); };
+  if (small.addEventListener) small.addEventListener('change', onSmallChange); else small.addListener(onSmallChange);
+  window.addEventListener('scroll', syncArrow, { passive: true });
+  syncArrow();
+
   document.querySelectorAll('#siteFooter a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (glideTo(a.getAttribute('href'))) e.preventDefault();

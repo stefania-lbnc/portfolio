@@ -2,8 +2,8 @@
 (function () {
   // Footer — edit here once, every project page updates. Order = order of the works index.
   var PROJECTS = [
-    ['magazine', 'A.D.E. Magazine'],
     ['blindex', 'Blindex'],
+    ['magazine', 'A.D.E. Magazine'],
     ['equipe', 'Equipe'],
     ['lope', 'LØPE'],
     ['terraviva', 'Terraviva'],
@@ -16,20 +16,57 @@
     var i = keys.indexOf(footer.getAttribute('data-project'));
     var n = PROJECTS.length;
     var prev = PROJECTS[(i + n - 1) % n], next = PROJECTS[(i + 1) % n];
-    var pad = function (k) { return String(k + 1).padStart(2, '0'); };
     footer.innerHTML =
       '<div class="footer-group">' +
         '<a href="index.html" data-pt="back">Home</a>' +
         '<a href="index.html#about">Manifesto</a>' +
       '</div>' +
       '<nav class="project-nav" aria-label="Projects">' +
-        '<a href="' + prev[0] + '.html" data-pt="fwd">← ' + pad((i + n - 1) % n) + ' ' + prev[1] + '</a>' +
-        '<a href="' + next[0] + '.html" data-pt="fwd">' + pad((i + 1) % n) + ' ' + next[1] + ' →</a>' +
+        '<a href="' + prev[0] + '.html" data-pt="fwd">← ' + prev[1] + '</a>' +
+        '<a href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>' +
       '</nav>' +
       '<div class="footer-group">' +
         '<a href="index.html#projects">Works</a>' +
         '<a href="index.html#contact">Contact</a>' +
-      '</div>';
+      '</div>' +
+      '<button type="button" class="footer-chevron menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">' +
+        '<span class="fc-burger" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '</button>';
+
+    // Mobile menu: same panel as the home, plus previous / next project
+    var menu = document.createElement('nav');
+    menu.id = 'mobileMenu';
+    menu.className = 'mobile-menu is-dark';
+    menu.setAttribute('aria-label', 'Menu');
+    menu.setAttribute('aria-hidden', 'true');
+    menu.innerHTML =
+      '<a class="menu" href="index.html" data-pt="back">Home</a>' +
+      '<a class="menu" href="index.html#about">Manifesto</a>' +
+      '<a class="menu" href="index.html#projects">Works</a>' +
+      '<a class="menu" href="index.html#contact">Contact</a>' +
+      '<span class="menu-sep" aria-hidden="true"></span>' +
+      '<a class="menu" href="' + prev[0] + '.html" data-pt="fwd">← ' + prev[1] + '</a>' +
+      '<a class="menu" href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>';
+    footer.parentNode.insertBefore(menu, footer.nextSibling);
+
+    var btn = footer.querySelector('.menu-btn');
+    var isOpen = function () { return menu.classList.contains('is-open'); };
+    var setMenu = function (open) {
+      menu.classList.toggle('is-open', open);
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      footer.classList.toggle('menu-open', open);
+      btn.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) menu.querySelector('a').focus();
+    };
+    btn.addEventListener('click', function () { setMenu(!isOpen()); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setMenu(false); btn.focus(); } });
+    var small = window.matchMedia('(max-width: 720px)');
+    var onChange = function () { if (!small.matches && isOpen()) setMenu(false); };
+    if (small.addEventListener) small.addEventListener('change', onChange); else small.addListener(onChange);
   }
 
   var fill = document.getElementById('scrollFillLeft');
