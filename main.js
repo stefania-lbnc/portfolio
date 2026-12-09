@@ -203,12 +203,52 @@
     for (var i = 0; i < ORDER.length; i++) if (Math.min(targetY(ORDER[i]), max) > y) return ORDER[i];
     return '#top';
   }
+  // Below 720px the same button opens the menu panel instead
+  var menu = $('mobileMenu'), small = window.matchMedia('(max-width: 720px)');
+  function menuOpen() { return menu.classList.contains('is-open'); }
+  function setMenu(open) {
+    // Panel takes the opposite tone of the page behind it, like the rest of the site
+    if (open) {
+      var dark = frame.style.color === DARK || frame.style.color === 'rgb(17, 14, 3)';
+      menu.classList.toggle('is-dark', dark);
+      footerBox.classList.toggle('menu-dark', dark);
+    }
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    footerBox.classList.toggle('menu-open', open);
+    nextBtn.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    syncArrow();
+    if (open) menu.querySelector('a').focus();
+  }
   function syncArrow() {
+    if (small.matches) {
+      nextBtn.classList.remove('is-up');
+      nextBtn.setAttribute('aria-expanded', menuOpen() ? 'true' : 'false');
+      nextBtn.setAttribute('aria-label', menuOpen() ? 'Close menu' : 'Open menu');
+      return;
+    }
+    nextBtn.removeAttribute('aria-expanded');
     var up = nextHash() === '#top';
     nextBtn.classList.toggle('is-up', up);
     nextBtn.setAttribute('aria-label', up ? 'Back to top' : 'Next section');
   }
-  nextBtn.addEventListener('click', function () { glideTo(nextHash()); });
+  nextBtn.addEventListener('click', function () {
+    if (small.matches) setMenu(!menuOpen());
+    else glideTo(nextHash());
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      setMenu(false);
+      glideTo(a.getAttribute('href'));
+    });
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuOpen()) { setMenu(false); nextBtn.focus(); }
+  });
+  var onSmallChange = function () { if (!small.matches && menuOpen()) setMenu(false); syncArrow(); };
+  if (small.addEventListener) small.addEventListener('change', onSmallChange); else small.addListener(onSmallChange);
   window.addEventListener('scroll', syncArrow, { passive: true });
   syncArrow();
 

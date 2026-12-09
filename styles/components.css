@@ -16,8 +16,19 @@
 .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; padding: 1rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; color: var(--ink); }
 .site-footer a { font-size: 0.75rem; line-height: 1.6; }
 .footer-chevron { font: inherit; font-size: 1.2rem; line-height: 1; color: inherit; background: none; border: 0; padding: 0.4rem 0.6rem; cursor: pointer; }
-.footer-chevron span { display: inline-block; transition: transform 0.3s ease; }
-.footer-chevron.is-up span { transform: rotate(180deg); }
+.fc-arrow { display: inline-block; transition: transform 0.3s ease; }
+.footer-chevron.is-up .fc-arrow { transform: rotate(180deg); }
+.fc-burger { display: none; position: relative; width: 22px; height: 14px; }
+.fc-burger i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.3s ease, opacity 0.2s ease; }
+.fc-burger i:nth-child(1) { top: 0; }
+.fc-burger i:nth-child(2) { top: 6px; }
+.fc-burger i:nth-child(3) { top: 12px; }
+.footer-chevron.is-open .fc-burger i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.footer-chevron.is-open .fc-burger i:nth-child(2) { opacity: 0; }
+.footer-chevron.is-open .fc-burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- Mobile menu: rises from the bottom with the contact card's diagonal ---------- */
+.mobile-menu { display: none; }
 .site-footer { transition: background-color 0.2s ease; }
 .site-footer.is-banded { background: var(--ink); }
 .site-footer.is-banded-light { background: var(--vanilla); }

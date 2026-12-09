@@ -28,8 +28,32 @@
   .img-row { gap: 0.8rem; }
   /* Works index: image above the title */
   .work-row:not(.work-th) { grid-template-columns: 2.4rem minmax(0, 1fr); grid-template-areas: "num thumb" "num main"; row-gap: 0.9rem; }
+  /* Footer: the arrow becomes the menu button; the four links move into the panel */
+  .site-footer { justify-content: center; }
+  .site-footer > a { display: none; }
+  .fc-arrow { display: none; }
+  .fc-burger { display: inline-block; }
+  .footer-chevron { padding: 0.9rem 1.2rem; }
+  .site-footer.menu-open { background: transparent; }
+  .site-footer.menu-open [data-fe] { color: var(--ink) !important; }
+  .mobile-menu {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
+    display: grid; gap: 1.4rem; padding: calc(12vh + 2.8rem) var(--side) 6.4rem;
+    background: var(--vanilla); color: var(--ink);
+    clip-path: polygon(0 0, 100% 12vh, 100% 100%, 0 100%);
+    transform: translateY(100%); visibility: hidden;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.45s;
+  }
+  .mobile-menu.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+  .mobile-menu.is-dark { background: var(--ink); color: var(--floral); }
+  .site-footer.menu-open.menu-dark [data-fe] { color: var(--floral) !important; }
+  .mobile-menu a { font-size: clamp(2.2rem, 11vw, 3rem); font-weight: 700; line-height: 1; text-transform: uppercase; }
   /* Contacts: one column — copy button, then each link on its own line */
   .contact-row { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .contact-links { flex-direction: column; gap: 0.4rem; }
   .contact-links a { display: block; padding: 0.5rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu, .fc-burger i, .fc-arrow { transition: none; }
 }

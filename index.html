@@ -44,10 +44,17 @@
 <footer id="siteFooter" class="site-footer">
   <a href="#top" data-fe>Home</a>
   <a href="#about" data-fe>Manifesto</a>
-  <button type="button" id="footerNext" data-fe class="footer-chevron" aria-label="Next section"><span aria-hidden="true">⌄</span></button>
+  <button type="button" id="footerNext" data-fe class="footer-chevron" aria-label="Next section" aria-controls="mobileMenu"><span class="fc-arrow" aria-hidden="true">⌄</span><span class="fc-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <a href="#projects" data-fe>Works</a>
   <a href="#contact" data-fe>Contact</a>
 </footer>
+
+<nav id="mobileMenu" class="mobile-menu" aria-label="Menu" aria-hidden="true">
+  <a href="#top">Home</a>
+  <a href="#about">Manifesto</a>
+  <a href="#projects">Works</a>
+  <a href="#contact">Contact</a>
+</nav>
 
 <div id="heroPin" class="hero-pin">
   <div id="top" class="hero-stage">
