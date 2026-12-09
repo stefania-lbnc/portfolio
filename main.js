@@ -165,9 +165,27 @@
 
   // Footer: glide to each section so the hero and the frame move along with it
   var afterHeroEl = document.querySelector('.after-hero'), wrapEl = document.querySelector('.after-hero > .wrap');
+  // Manifesto: stop where its label sits fully below the trailing wedge of the hero,
+  // at any screen size (the wedge is taller on wide screens)
+  function aboutY() {
+    var ih = window.innerHeight, iw = window.innerWidth, g = geo();
+    var label = document.querySelector('#about h2');
+    var aboutTop = $('about').getBoundingClientRect().top + window.scrollY;
+    var lx = label.getBoundingClientRect().left;
+    var pinEnd = heroPin.offsetTop + heroPin.offsetHeight;
+    var c = 0.05 * ih, h = -(g.h / 4);
+    var el = ((c - h) / ih) * 100, er = ((c + h) / ih) * 100;
+    for (var off = 64; off <= ih * 0.5; off += 4) {
+      var y = aboutTop - off, p = clamp01((y - pinEnd) / (ih * 0.4));
+      var l = lerp(el, -15, p), r = lerp(er, -15, p);
+      var edge = (l + (r - l) * lx / iw) / 100 * ih;
+      if (off >= edge + 24) return y;
+    }
+    return aboutTop - 64;
+  }
   function targetY(hash) {
     if (hash === '#top') return 0;
-    if (hash === '#about') return $('about').getBoundingClientRect().top + window.scrollY - 64;
+    if (hash === '#about') return aboutY();
     if (hash === '#projects') return afterHeroEl.offsetTop + wrapEl.offsetTop + wrapEl.offsetHeight;
     if (hash === '#contact') return afterHeroEl.offsetTop + card.offsetTop + window.innerHeight * 0.12;
     return null;
