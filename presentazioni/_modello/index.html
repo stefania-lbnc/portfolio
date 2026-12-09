@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- MODELLO: copiare la cartella _modello in presentazioni/nome-cliente/ e cercare "DA COMPLETARE" e CLIENTE.
+       La cartella _modello non viene pubblicata (GitHub Pages ignora le cartelle che iniziano con _). -->
+  <!-- Pagina riservata al cliente: raggiungibile solo dal link, esclusa dai motori di ricerca -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>CLIENTE — Brand Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- DA COMPLETARE: aggiungere qui i font del cliente (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../presentazione.css">
+  <link rel="icon" href="../../assets/yellow-fav-icon.svg" type="image/svg+xml">
+  <style>
+    /* DA COMPLETARE: colore principale del cliente e font dei titoli/testi */
+    :root { --accent: #A63D40; --display-font: Montserrat, sans-serif; --body-font: Montserrat; }
+  </style>
+</head>
+<body>
+
+<button class="bg-toggle" id="bgToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="bgSidebar"><span></span></button>
+<div class="bg-scrim" id="bgScrim"></div>
+
+<aside class="bg-sidebar" id="bgSidebar">
+  <span class="bg-sidebar-eyebrow">Brand Guide</span>
+  <div class="bg-sidebar-name">CLIENTE</div>
+  <ul class="bg-nav">
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#brief">Brief</a></li>
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#mark">The Mark</a></li>
+    <li><a href="#color">Color</a></li>
+    <li><a href="#type">Typography</a></li>
+    <li><a href="#use">In Use</a></li>
+    <li><a href="#downloads">Downloads</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+  </ul>
+  <div class="bg-sidebar-footer">
+    <button class="bg-btn" id="bgPdfBtn" type="button">Download PDF</button>
+    <a class="bg-sidebar-link" href="../../">Stefania Lo Bianco</a>
+  </div>
+</aside>
+
+<main>
+
+  <div class="bg-intro">
+    <h1 class="bg-title">CLIENTE</h1>
+    <p class="bg-meta">TIPO DI PROGETTO | Commission — RAGIONE SOCIALE — ANNO</p>
+  </div>
+
+  <section id="timeline">
+    <span class="bg-eyebrow">Project Status</span>
+    <h2 class="bg-h">Where we are</h2>
+    <ol class="bg-timeline" id="bgTimeline"></ol>
+  </section>
+
+  <section id="brief">
+    <span class="bg-eyebrow">The Brief</span>
+    <h2 class="bg-h">DOMANDA CHE RIASSUME LA SFIDA</h2>
+    <!-- DA COMPLETARE: chi è il cliente, cosa chiedeva, qual era il nodo vero -->
+    <p class="bg-placeholder">[ Brief ]</p>
+  </section>
+
+  <section id="concept">
+    <span class="bg-eyebrow">The Idea</span>
+    <h2 class="bg-h">TITOLO DELL'IDEA</h2>
+    <!-- DA COMPLETARE: l'idea da cui parte tutto il sistema -->
+    <p class="bg-placeholder">[ Concept ]</p>
+  </section>
+
+  <section id="mark">
+    <span class="bg-eyebrow">Visual Identity</span>
+    <h2 class="bg-h">The Mark</h2>
+    <div class="bg-mark-layout">
+      <div>
+        <div class="bg-mark-stage" id="bgMarkStage" data-variant="light">
+          <img src="../../assets/CLIENTE/logo.svg" alt="CLIENTE logo">
+        </div>
+        <div class="bg-variant-row" id="bgVariantRow"></div>
+      </div>
+      <div>
+        <!-- DA COMPLETARE: il marchio, la scelta chiave -->
+        <p class="bg-placeholder">[ Mark ]</p>
+        <div class="bg-spacer"></div>
+        <span class="bg-eyebrow">Clear space &amp; minimum size</span>
+        <!-- DA COMPLETARE: area di rispetto e dimensione minima del logo -->
+        <p class="bg-placeholder">[ Note the minimum clear space around the mark and the smallest size it can be reproduced at. ]</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="color">
+    <span class="bg-eyebrow">Visual Identity</span>
+    <h2 class="bg-h">Color Palette</h2>
+    <!-- DA COMPLETARE: come funziona la palette -->
+    <p class="bg-placeholder">[ Palette ]</p>
+    <span class="bg-eyebrow bg-no-print">Click a swatch to copy its hex</span>
+    <div class="bg-spacer"></div>
+    <!-- DA COMPLETARE: un .bg-swatch per colore; data-name diventa il nome della variabile nel file .css scaricabile -->
+    <div class="bg-swatch-group primary">
+      <div class="bg-swatch"><button type="button" class="bg-swatch-color" data-name="Primario" data-hex="#111111" aria-label="Copy #111111"></button><p>Primario #111111</p></div>
+      <div class="bg-swatch"><button type="button" class="bg-swatch-color" data-name="Accento" data-hex="#A63D40" aria-label="Copy #A63D40"></button><p>Accento #A63D40</p></div>
+    </div>
+    <div class="bg-swatch-group">
+      <div class="bg-swatch"><button type="button" class="bg-swatch-color" data-name="Secondario" data-hex="#E0E0E0" aria-label="Copy #E0E0E0"></button><p>Secondario #E0E0E0</p></div>
+    </div>
+  </section>
+
+  <section id="type">
+    <span class="bg-eyebrow">Visual Identity</span>
+    <h2 class="bg-h">Typography</h2>
+    <!-- DA COMPLETARE: i font e i loro ruoli -->
+    <p class="bg-placeholder">[ Typography ]</p>
+    <div class="bg-spacer"></div>
+    <div class="bg-type-scale">
+      <div class="bg-type-row">
+        <span class="bg-type-tag">Heading</span>
+        <span style="font-family: var(--display-font); font-weight: 700; font-size: 2rem;">Aa Bb Cc</span>
+      </div>
+      <div class="bg-type-row">
+        <span class="bg-type-tag">Body</span>
+        <span style="font-family: var(--body-font), sans-serif; font-size: 1.1rem;">Aa Bb Cc — body copy.</span>
+      </div>
+      <div class="bg-type-row">
+        <span class="bg-type-tag">Caption</span>
+        <span style="font-family: var(--body-font), sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;">Caption / meta label</span>
+      </div>
+    </div>
+    <div class="bg-spacer"></div>
+    <div class="bg-pair">
+      <div class="bg-mockup">
+        <span class="bg-label">Heading — FONT TITOLI</span>
+        <p class="bg-alphabet display">A B C D E F G H I J K L M<br>N O P Q R S T U V W X Y Z<br>0 1 2 3 4 5 6 7 8 9</p>
+        <p class="bg-placeholder">[ Uso e carattere ]</p>
+      </div>
+      <div class="bg-mockup">
+        <span class="bg-label">Paragraph — FONT TESTI</span>
+        <p class="bg-alphabet body">A B C D E F G H I J K L M<br>N O P Q R S T U V W X Y Z<br>0 1 2 3 4 5 6 7 8 9</p>
+        <p class="bg-placeholder">[ Uso e carattere ]</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="use">
+    <span class="bg-eyebrow">Visual Identity</span>
+    <h2 class="bg-h">Brand in Use</h2>
+    <!-- DA COMPLETARE: dove vive il marchio -->
+    <p class="bg-placeholder">[ Applications ]</p>
+    <div class="bg-spacer"></div>
+    <div class="bg-pair">
+      <div class="bg-mockup"><img src="../../assets/CLIENTE/applicazione-01.webp" alt="DESCRIZIONE"></div>
+      <div class="bg-mockup"><img src="../../assets/CLIENTE/applicazione-02.webp" alt="DESCRIZIONE"></div>
+    </div>
+  </section>
+
+  <section id="downloads" class="bg-no-print">
+    <span class="bg-eyebrow">Resources</span>
+    <h2 class="bg-h">Downloads</h2>
+    <div class="bg-download-list">
+      <a href="../../assets/CLIENTE/logo.svg" download="CLIENTE-logo.svg">Primary logo <span>.svg</span></a>
+      <a href="#" id="dlPalette">Color palette <span>.css</span></a>
+      <a href="#" id="dlType">Typography spec <span>.txt</span></a>
+      <a href="#" id="dlPdf">Full guide <span>PDF</span></a>
+    </div>
+  </section>
+
+  <section id="feedback" class="bg-no-print">
+    <span class="bg-eyebrow">Get in touch</span>
+    <h2 class="bg-h">Notes &amp; Feedback</h2>
+    <p>Questions, requested changes, anything unclear — leave a note and it opens as an email addressed to me directly.</p>
+    <div class="bg-spacer"></div>
+    <label class="bg-eyebrow" for="fbName">Your name</label>
+    <input type="text" id="fbName" class="bg-input" autocomplete="name">
+    <div class="bg-spacer"></div>
+    <label class="bg-eyebrow" for="fbComment">Your comment</label>
+    <textarea id="fbComment" class="bg-input bg-textarea" rows="4"></textarea>
+    <div class="bg-spacer"></div>
+    <button type="button" class="bg-send-btn" id="fbSend">Send feedback</button>
+  </section>
+
+</main>
+
+<script>
+  window.PRESENTAZIONE = {
+    cliente: 'CLIENTE',
+    email: 'lobiancostefania@gmail.com',
+    qui: 'we are here',
+    timeline: [
+      { label: 'Brief', status: 'current' },
+      { label: 'Concept', status: 'upcoming' },
+      { label: 'Visual Identity', status: 'upcoming' },
+      { label: 'Applications', status: 'upcoming' },
+      { label: 'Guidelines', status: 'upcoming' },
+      { label: 'Delivery', status: 'upcoming' }
+    ],
+    varianti: [
+      { key: 'light', label: 'Light' },
+      { key: 'dark', label: 'Dark' },
+      { key: 'gold', label: 'On Gold' }
+    ],
+    tipografia: [
+      'Primary: FONT TITOLI — uso.',
+      'Secondary: FONT TESTI — uso.'
+    ]
+  };
+</script>
+<script src="../presentazione.js"></script>
+</body>
+</html>
