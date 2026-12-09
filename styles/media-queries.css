@@ -38,7 +38,7 @@
   .site-footer.menu-open [data-fe] { color: var(--ink) !important; }
   .mobile-menu {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
-    display: grid; gap: 1.4rem; padding: calc(12vh + 2.8rem) var(--side) 6.4rem;
+    display: grid; gap: 0.4rem; padding: calc(12vh + 2rem) 10vw 5.6rem;
     background: var(--vanilla); color: var(--ink);
     clip-path: polygon(0 0, 100% 12vh, 100% 100%, 0 100%);
     transform: translateY(100%); visibility: hidden;
@@ -47,7 +47,7 @@
   .mobile-menu.is-open { transform: none; visibility: visible; transition-delay: 0s; }
   .mobile-menu.is-dark { background: var(--ink); color: var(--floral); }
   .site-footer.menu-open.menu-dark [data-fe] { color: var(--floral) !important; }
-  .mobile-menu a { font-size: clamp(2.2rem, 11vw, 3rem); font-weight: 700; line-height: 1; text-transform: uppercase; }
+  .mobile-menu a { display: block; padding: 0.6rem 0; }
   /* Contacts: one column — copy button, then each link on its own line */
   .contact-row { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .contact-links { flex-direction: column; gap: 0.4rem; }
