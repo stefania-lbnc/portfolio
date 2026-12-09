@@ -29,6 +29,8 @@
 
 /* ---------- Mobile menu: rises from the bottom with the contact card's diagonal ---------- */
 .mobile-menu { display: none; }
+.project-footer .menu-btn { display: none; }
+.mobile-menu .menu-sep { display: block; height: 1px; margin: 0.8rem 0; background: currentColor; opacity: 0.3; }
 .site-footer { transition: background-color 0.2s ease; }
 .site-footer.is-banded { background: var(--ink); }
 .site-footer.is-banded-light { background: var(--vanilla); }

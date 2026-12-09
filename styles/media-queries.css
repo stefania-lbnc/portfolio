@@ -22,8 +22,13 @@
   :root { --side: 1.4rem; --inset: 1rem; }
   .role { font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.05; max-width: 16ch; }
   .tension { font-size: 1.2rem; }
-  .project-footer { flex-wrap: wrap; gap: 0.8rem 1.6rem; }
-  .project-nav { gap: 1.2rem; }
+  /* Project pages: same menu button and panel as the home */
+  .project-footer { justify-content: center; padding: 0.3rem var(--side); }
+  .project-footer > .footer-group, .project-footer > .project-nav { display: none; }
+  .project-footer .menu-btn { display: inline-block; }
+  .project-footer.menu-open { background: transparent; border-top-color: transparent; color: var(--floral); }
+  .project-footer .menu-btn { color: inherit; }
+  body.porcelain .mobile-menu { padding-left: var(--side); padding-right: var(--side); }
   .img-row { gap: 0.8rem; }
   /* Works index: image above the title */
   .work-row:not(.work-th) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "thumb" "main"; row-gap: 0.9rem; }
