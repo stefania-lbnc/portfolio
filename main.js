@@ -196,6 +196,22 @@
       glide = requestAnimationFrame(step);
       return true;
   }
+  // Footer arrow: glide to the next section; past the last one it turns up and goes back to the top
+  var nextBtn = $('footerNext'), ORDER = ['#about', '#projects', '#contact'];
+  function nextHash() {
+    var y = window.scrollY + 8, max = document.documentElement.scrollHeight - window.innerHeight;
+    for (var i = 0; i < ORDER.length; i++) if (Math.min(targetY(ORDER[i]), max) > y) return ORDER[i];
+    return '#top';
+  }
+  function syncArrow() {
+    var up = nextHash() === '#top';
+    nextBtn.classList.toggle('is-up', up);
+    nextBtn.setAttribute('aria-label', up ? 'Back to top' : 'Next section');
+  }
+  nextBtn.addEventListener('click', function () { glideTo(nextHash()); });
+  window.addEventListener('scroll', syncArrow, { passive: true });
+  syncArrow();
+
   document.querySelectorAll('#siteFooter a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (glideTo(a.getAttribute('href'))) e.preventDefault();

@@ -15,7 +15,9 @@
 /* ---------- Home footer ---------- */
 .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; padding: 1rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; color: var(--ink); }
 .site-footer a { font-size: 0.75rem; line-height: 1.6; }
-.footer-chevron { font-size: 1.2rem; }
+.footer-chevron { font: inherit; font-size: 1.2rem; line-height: 1; color: inherit; background: none; border: 0; padding: 0.4rem 0.6rem; cursor: pointer; }
+.footer-chevron span { display: inline-block; transition: transform 0.3s ease; }
+.footer-chevron.is-up span { transform: rotate(180deg); }
 .site-footer { transition: background-color 0.2s ease; }
 .site-footer.is-banded { background: var(--ink); }
 .site-footer.is-banded-light { background: var(--vanilla); }
