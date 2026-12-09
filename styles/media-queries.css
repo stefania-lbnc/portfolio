@@ -1,6 +1,10 @@
 /* Works index: two columns below 1300px */
 @media (max-width: 1299px) {
-  .work-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .work-row:not(.work-th) { grid-template-columns: 2.4rem minmax(0, 1fr) minmax(8rem, 13rem); grid-template-areas: "num main thumb"; }
+  .work-th { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .work-num { grid-area: num; }
+  .work-main { grid-area: main; }
+  .work-thumb { grid-area: thumb; display: block; }
   .work-disc, .work-year { display: none; }
   .work-inline { display: block; }
   .works-preview { display: none; }
@@ -22,6 +26,8 @@
   .project-footer { flex-wrap: wrap; gap: 0.8rem 1.6rem; }
   .project-nav { gap: 1.2rem; }
   .img-row { gap: 0.8rem; }
+  /* Works index: image above the title */
+  .work-row:not(.work-th) { grid-template-columns: 2.4rem minmax(0, 1fr); grid-template-areas: "num thumb" "num main"; row-gap: 0.9rem; }
   /* Contacts: one column — copy button, then each link on its own line */
   .contact-row { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .contact-links { flex-direction: column; gap: 0.4rem; }
