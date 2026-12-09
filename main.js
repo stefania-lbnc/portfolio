@@ -93,7 +93,7 @@
   function measure() { tail.style.top = Math.min(0, window.innerHeight - tail.offsetHeight) + 'px'; }
 
   // Intro: hold, then sweep once. Any input hands control back to the visitor.
-  var HOLD = 2600, SWEEP = 1100, start = null;
+  var HOLD = 1200, SWEEP = 1100, start = null;
   var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   var embedded = window.name === 'pt-frame';
   var took = reduced || window.scrollY > 0 || !!location.hash || !!window.__ptArrived || embedded;
