@@ -139,7 +139,7 @@
       list.classList.add('is-hovering');
       row.classList.add('is-hover');
       imgs.forEach(function (im, k) { im.classList.toggle('is-active', k === i); });
-      label.textContent = String(i + 1).padStart(2, '0') + ' — ' + row.querySelector('.areas').textContent;
+      label.textContent = row.querySelector('.areas').textContent;
       preview.setAttribute('href', row.getAttribute('href'));
       current = row;
       if (window.PageTransition) window.PageTransition.prefetch(row.getAttribute('href'));

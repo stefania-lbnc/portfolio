@@ -2,8 +2,8 @@
 (function () {
   // Footer — edit here once, every project page updates. Order = order of the works index.
   var PROJECTS = [
-    ['magazine', 'A.D.E. Magazine'],
     ['blindex', 'Blindex'],
+    ['magazine', 'A.D.E. Magazine'],
     ['equipe', 'Equipe'],
     ['lope', 'LØPE'],
     ['terraviva', 'Terraviva'],
@@ -16,15 +16,14 @@
     var i = keys.indexOf(footer.getAttribute('data-project'));
     var n = PROJECTS.length;
     var prev = PROJECTS[(i + n - 1) % n], next = PROJECTS[(i + 1) % n];
-    var pad = function (k) { return String(k + 1).padStart(2, '0'); };
     footer.innerHTML =
       '<div class="footer-group">' +
         '<a href="index.html" data-pt="back">Home</a>' +
         '<a href="index.html#about">Manifesto</a>' +
       '</div>' +
       '<nav class="project-nav" aria-label="Projects">' +
-        '<a href="' + prev[0] + '.html" data-pt="fwd">← ' + pad((i + n - 1) % n) + ' ' + prev[1] + '</a>' +
-        '<a href="' + next[0] + '.html" data-pt="fwd">' + pad((i + 1) % n) + ' ' + next[1] + ' →</a>' +
+        '<a href="' + prev[0] + '.html" data-pt="fwd">← ' + prev[1] + '</a>' +
+        '<a href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>' +
       '</nav>' +
       '<div class="footer-group">' +
         '<a href="index.html#projects">Works</a>' +

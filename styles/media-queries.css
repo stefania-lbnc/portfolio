@@ -1,8 +1,7 @@
 /* Works index: two columns below 1300px */
 @media (max-width: 1299px) {
-  .work-row:not(.work-th) { grid-template-columns: 2.4rem minmax(0, 1fr) minmax(8rem, 13rem); grid-template-areas: "num main thumb"; }
-  .work-th { grid-template-columns: 2.4rem minmax(0, 1fr); }
-  .work-num { grid-area: num; }
+  .work-row:not(.work-th) { grid-template-columns: minmax(0, 1fr) minmax(8rem, 13rem); grid-template-areas: "main thumb"; }
+  .work-th { grid-template-columns: minmax(0, 1fr); }
   .work-main { grid-area: main; }
   .work-thumb { grid-area: thumb; display: block; }
   .work-disc, .work-year { display: none; }
@@ -27,7 +26,7 @@
   .project-nav { gap: 1.2rem; }
   .img-row { gap: 0.8rem; }
   /* Works index: image above the title */
-  .work-row:not(.work-th) { grid-template-columns: 2.4rem minmax(0, 1fr); grid-template-areas: "num thumb" "num main"; row-gap: 0.9rem; }
+  .work-row:not(.work-th) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "thumb" "main"; row-gap: 0.9rem; }
   /* Footer: the arrow becomes the menu button; the four links move into the panel */
   .site-footer { justify-content: center; }
   .site-footer > a { display: none; }
