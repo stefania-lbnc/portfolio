@@ -16,6 +16,9 @@
 .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; padding: 1rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; color: var(--ink); }
 .site-footer a { font-size: 0.75rem; line-height: 1.6; }
 .footer-chevron { font-size: 1.2rem; }
+.site-footer { transition: background-color 0.2s ease; }
+.site-footer.is-banded { background: var(--ink); }
+.site-footer.is-banded-light { background: var(--vanilla); }
 
 /* ---------- Hero ---------- */
 .bg-split { position: fixed; inset: 0; z-index: 0; background: var(--ink); pointer-events: none; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }

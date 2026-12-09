@@ -11,6 +11,7 @@
   var markerLeft = $('markerLeft'), markerRight = $('markerRight'), sweep = $('sweepLine');
   var s1 = $('heroSlide1'), s2 = $('heroSlide2'), card = $('contact'), tail = $('worksTail');
   var footerEls = document.querySelectorAll('#siteFooter [data-fe]');
+  var footerBox = document.getElementById('siteFooter');
 
   function geo() {
     var top = trackLeft.offsetTop, h = trackLeft.getBoundingClientRect().height;
@@ -54,6 +55,7 @@
       el.style.color = r.top + r.height / 2 > edgeY(r.left + r.width / 2) ? LIGHT : DARK;
     });
     frame.style.color = pct > 0.5 ? LIGHT : DARK;
+    footerBox.classList.remove('is-banded', 'is-banded-light');
   }
 
   function afterHero() {
@@ -74,6 +76,12 @@
       e.style.color = r.top + r.height / 2 > cardEdge(r.left + r.width / 2) ? DARK : LIGHT;
     });
     frame.style.color = g.top + g.h / 2 > cardEdge(iw / 2) ? DARK : LIGHT;
+    // Dark band behind the footer while it sits over the dark sections, so text never runs under the links
+    // Band behind the footer: ink over the dark sections, vanilla once the contact card fully covers it,
+    // none while the card's diagonal edge crosses the footer
+    var ft = footerBox.getBoundingClientRect().top;
+    footerBox.classList.toggle('is-banded', ct >= ft);
+    footerBox.classList.toggle('is-banded-light', cardEdge(iw) <= ft);
   }
 
   function onScroll() {
