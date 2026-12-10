@@ -68,13 +68,12 @@
   .facts { display: grid; grid-template-columns: 1fr 1fr; }
 }
 
-/* Manifesto: equal columns while What I do below has two (it switches to three at 876px) */
-@media (min-width: 721px) and (max-width: 875px) {
-  .about-cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "label side" "text side" "tools tools"; column-gap: 2.4rem; row-gap: 1.6rem; }
-  /* "Day to day" runs under both columns so it stays on one line */
+/* Manifesto in one column (tablet and mobile): How I work, Background, then Day to day */
+@media (max-width: 875px) {
+  .about-cols { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "text" "side" "tools"; row-gap: 1.6rem; }
   .about-main { display: contents; }
   .about-main > .menu { grid-area: label; }
   .about-main > p:not(.menu):not(.tools) { grid-area: text; }
-  .about-main > .tools { grid-area: tools; margin-top: 0; }
-  .about-side { grid-area: side; }
+  .about-side { grid-area: side; margin-top: 0.8rem; }
+  .about-main > .tools { grid-area: tools; margin-top: 0.8rem; }
 }
