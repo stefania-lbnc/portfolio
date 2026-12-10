@@ -39,7 +39,7 @@
 .bg-split { position: fixed; inset: 0; z-index: 0; background: var(--ink); pointer-events: none; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
 .hero-pin { position: relative; height: 160vh; width: 100%; }
 .hero-stage { position: sticky; top: 0; height: 100vh; width: 100%; z-index: 1; overflow: hidden; }
-.hero-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 var(--side); text-align: center; }
+.hero-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 var(--side) 4rem; text-align: center; } /* centred in the space above the footer */
 .hero-slide.s1 { color: var(--ink); }
 .hero-slide.s2 { color: var(--floral); clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
 .hero-slide .name { margin: 0 0 1.6rem; }
