@@ -67,3 +67,8 @@
 @media (min-width: 721px) and (max-width: 1000px) {
   .facts { display: grid; grid-template-columns: 1fr 1fr; }
 }
+
+/* Manifesto: equal columns while What I do below has two (it switches to three at 876px) */
+@media (min-width: 721px) and (max-width: 875px) {
+  .about-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4rem; }
+}
