@@ -6,7 +6,7 @@
    If you change an English text in the HTML, change its key here too.
 
    Language on arrival: the visitor's saved choice, else ?lang=en|it,
-   else the browser language (Italian → it, anything else → en).
+   else Italian, the main version (English only for browsers set to English).
    Buttons with data-lang-set="en|it" switch it.
    ============================================================ */
 (function () {
@@ -105,7 +105,7 @@
     var q = /[?&]lang=(en|it)\b/.exec(location.search);
     if (q) return q[1];
     var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    return /^it\b/i.test(nav) ? 'it' : 'en';
+    return /^en\b/i.test(nav) ? 'en' : 'it';
   }
 
   var lang = initial();
