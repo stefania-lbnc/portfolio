@@ -29,7 +29,7 @@
   .project-footer .menu-btn { color: inherit; }
   body.porcelain .mobile-menu { padding-left: var(--side); padding-right: var(--side); }
   .img-row { gap: 0.8rem; }
-  .role { font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.05; }
+  .role { font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.05; max-width: 16ch; }
   /* Works index: image above the title */
   .work-row:not(.work-th) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "thumb" "main"; row-gap: 0.9rem; }
   /* Footer: the arrow becomes the menu button; the four links move into the panel */

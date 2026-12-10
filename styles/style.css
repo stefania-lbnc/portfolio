@@ -25,7 +25,7 @@ p { margin: 0; font-size: 0.8rem; font-weight: normal; line-height: 1.6; text-al
 .name { margin: 0; font-size: 1.6rem; font-weight: normal; text-transform: uppercase; line-height: 1.2; }
 .areas { font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; text-transform: uppercase; line-height: 1.1; }
 .big-p { margin: 0; font-size: clamp(2.6rem, 10vw, 5.6rem); font-weight: 700; line-height: 0.86; text-transform: uppercase; text-align: left; }
-.role { margin: 0; font-size: 7.2rem; font-weight: 900; line-height: 6rem; text-transform: uppercase; text-align: center; }
+.role { margin: 0; max-width: 14ch; font-size: 7.2rem; font-weight: 900; line-height: 6rem; text-transform: uppercase; text-align: center; }
 .soft { opacity: 0.75; }
 h1.name, h2.menu { margin: 0; font-weight: normal; }
 h2.menu { font-size: 0.8rem; }

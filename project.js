@@ -71,11 +71,12 @@
 
   var fill = document.getElementById('scrollFillLeft');
   var marker = document.getElementById('markerLeft');
+  var track = document.querySelector('.track-left');
 
   function onScroll() {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-    var h = window.innerHeight * 0.5 * p;
+    var h = (track ? track.getBoundingClientRect().height : window.innerHeight * 0.5) * p;
     fill.style.height = h + 'px';
     marker.style.top = 'calc(6rem + ' + h + 'px)';
   }
