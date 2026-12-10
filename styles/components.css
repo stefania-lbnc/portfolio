@@ -87,7 +87,7 @@
 .works-list.is-hovering .work-row:not(.work-th):not(.is-hover) { opacity: 0.35; }
 .work-th { padding: 0 0 0.8rem; font-size: 0.7rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.7); }
 .work-main { display: grid; gap: 0.4rem; min-width: 0; }
-.work-outcome { font-size: 0.8rem; line-height: 1.5; color: rgba(252, 249, 238, 0.75); }
+.work-outcome { font-size: 0.8rem; line-height: 1.5; color: rgba(252, 249, 238, 0.75);  text-wrap: pretty; }
 .work-thumb { display: none; }
 .work-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: rgba(252, 249, 238, 0.06); }
 .work-inline { display: none; font-size: 0.75rem; text-transform: uppercase; color: rgba(252, 249, 238, 0.75); }
@@ -108,7 +108,7 @@
 .contact { position: relative; z-index: 2; margin-top: -14vh; background: var(--vanilla); color: var(--ink); clip-path: polygon(0 0, 100% 12vh, 100% 100%, 0 100%); display: grid; justify-items: center; }
 .contact-inner { width: 80vw; min-height: 100vh; padding: calc(12vh + 6rem) 0 8rem; display: grid; align-content: center; gap: 3.2rem; }
 .contact-head { display: grid; gap: 1.6rem; }
-.contact-note { max-width: 44ch; }
+.contact-note { max-width: 50ch; text-wrap: balance; }
 .contact-mail { font-size: max(1.1rem, min(4.8rem, 3.3vw)); font-weight: 900; line-height: 1.05; text-transform: uppercase; }
 .contact-mail:hover, .contact-links a:hover { color: var(--floral); }
 .contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
@@ -164,3 +164,6 @@
 .project-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; background: var(--paper); padding: 1.2rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; border-top: 1px solid rgba(17, 14, 3, 0.12); }
 .project-footer a { font-size: 0.75rem; }
 .project-nav, .footer-group { display: flex; gap: 2rem; }
+
+/* Short texts: balanced lines, so no word sits alone on the last line */
+.big-p, .facts span + span, .work-disc span { text-wrap: balance; }

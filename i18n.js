@@ -14,7 +14,7 @@
     /* Navigation */
     'Home': 'Home',
     'Manifesto': 'Manifesto',
-    'Works': 'Lavori',
+    'Works': 'Progetti',
     'Contact': 'Contatti',
     'Next section': 'Sezione successiva',
     'Back to top': 'Torna su',
@@ -63,7 +63,7 @@
       'Dove la struttura incontra l’esperienza. Interfacce che ti accompagnano senza farsi notare.',
 
     /* Works index */
-    'Selected works': 'Lavori selezionati',
+    'Selected works': 'Progetti selezionati',
     '07 projects · 2017–2026': '07 progetti · 2017–2026',
     'Project · outcome': 'Progetto · risultato',
     'Discipline · client': 'Disciplina · cliente',
@@ -87,7 +87,7 @@
 
     /* Contact */
     'Get in touch': 'Scrivimi',
-    'In a studio or an in-house team. Email is the quickest way to reach me.': 'In studio o in azienda. Per contattarmi, l’email è la via più veloce.',
+    'In a studio or an in-house team.<br>Email is the quickest way to reach me.': 'In studio o in azienda.<br>Per contattarmi, l’email è la via più veloce.',
     'Copy email': 'Copia l’email',
     'Copied ✓': 'Copiata ✓',
     'Résumé (PDF) ↓': 'Curriculum (PDF) ↓',
