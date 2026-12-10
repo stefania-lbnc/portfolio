@@ -25,7 +25,7 @@
     /* Hero */
     'A brief is a&nbsp;starting point,<span class="sr-only"> not an answer.</span>': 'Un brief è dove si comincia,<span class="sr-only"> non dove si arriva.</span>',
     'not an answer.': 'non dove si arriva.',
-    'Graphic &amp; visual designer — Rome': 'Graphic &amp; visual designer — Roma',
+    'Graphic designer — Rome': 'Graphic designer — Roma',
     '8+ years in editorial, branding, advertising and UX/UI.': 'Da più di 8 anni tra editoria, branding, pubblicità e UX/UI.',
 
     /* Manifesto */
@@ -93,8 +93,8 @@
     'Résumé (PDF) ↓': 'Curriculum (PDF) ↓',
 
     /* Page head */
-    'Graphic &amp; visual designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to full-time roles, in-house or in a studio.':
-      'Graphic &amp; visual designer a Roma. Da più di 8 anni tra editoria, branding, pubblicità e UX/UI. Disponibile per un ruolo a tempo pieno, in azienda o in studio.'
+    'Graphic designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to full-time roles, in-house or in a studio.':
+      'Graphic designer a Roma. Da più di 8 anni tra editoria, branding, pubblicità e UX/UI. Disponibile per un ruolo a tempo pieno, in azienda o in studio.'
   };
 
   var KEY = 'lang';
