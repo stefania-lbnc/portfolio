@@ -29,7 +29,7 @@
     '8+ years in editorial, branding, advertising and&nbsp;UX/UI.': 'Da più di 8 anni tra editoria, branding, pubblicità e&nbsp;UX/UI.',
 
     /* Manifesto */
-    'Just behind the obvious.': 'Appena oltre l’ovvio.',
+    'Just behind the obvious.': 'Niente idee scontate.',
     'How I work': 'Come lavoro',
     'Give me a brief for a pastry shop and I probably won\'t start with the croissant. I\'ll go looking for what\'s standing behind it — the ingredient, the ritual, a Sunday morning — and build from there. The obvious answer is easy to find; I\'m more interested in what\'s just behind it.<br>That same instinct is what pulls me toward UX/UI right now — where structure has to work for how something feels, not just how it\'s organized. Making something intuitive without going sterile is the kind of puzzle I can\'t leave alone.':
       'Se mi dai il brief di una pasticceria, difficilmente parto dal cornetto. Vado a cercare cosa c’è dietro — l’ingrediente, il rito, la colazione della domenica — e costruisco da lì. La risposta ovvia si trova subito; a me interessa quella che viene appena dopo.<br>È lo stesso istinto che oggi mi avvicina alla UX/UI, dove la struttura deve funzionare per come le cose si vivono, non solo per come sono ordinate. Cerco interfacce intuitive che non perdano calore.',
