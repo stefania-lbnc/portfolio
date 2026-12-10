@@ -70,5 +70,11 @@
 
 /* Manifesto: equal columns while What I do below has two (it switches to three at 876px) */
 @media (min-width: 721px) and (max-width: 875px) {
-  .about-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4rem; }
+  .about-cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "label side" "text side" "tools tools"; column-gap: 2.4rem; row-gap: 1.6rem; }
+  /* "Day to day" runs under both columns so it stays on one line */
+  .about-main { display: contents; }
+  .about-main > .menu { grid-area: label; }
+  .about-main > p:not(.menu):not(.tools) { grid-area: text; }
+  .about-main > .tools { grid-area: tools; margin-top: 0; }
+  .about-side { grid-area: side; }
 }

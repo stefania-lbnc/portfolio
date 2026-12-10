@@ -53,6 +53,7 @@
 .about { display: grid; gap: 3.2rem; scroll-margin-top: 4rem; }
 /* Same 2:1 proportion as the project pages; text fills each column so the gap reads as set */
 .about-cols { display: flex; flex-wrap: wrap; column-gap: 3.2rem; row-gap: 2.4rem; }
+.about-main .tools { margin-top: -0.35rem; }
 .about-main { flex: 2; min-width: min(100%, 20rem); }
 .about-side { flex: 1; min-width: min(100%, 14rem); }
 .about-main, .about-side { display: grid; gap: 1.6rem; align-content: start; }
