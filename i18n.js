@@ -91,6 +91,8 @@
     'Copy email': 'Copia l’email',
     'Copied ✓': 'Copiata ✓',
     'Résumé (PDF) ↓': 'Curriculum (PDF) ↓',
+    /* Résumé file: Italian CV in Italian, English résumé in English */
+    'assets/Stefania_Lo_Bianco_Resume.pdf': 'assets/Stefania_Lo_Bianco_CV.pdf',
 
     /* Page head */
     'Graphic designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to full-time roles, in-house or in a studio.':
