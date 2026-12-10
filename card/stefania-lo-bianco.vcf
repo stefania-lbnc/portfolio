@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Lo Bianco;Stefania;;;
+FN:Stefania Lo Bianco
+TITLE:Graphic designer
+EMAIL;TYPE=INTERNET,PREF:lobiancostefania@gmail.com
+ADR;TYPE=WORK:;;;Roma;;;Italia
+URL:https://stefania-lbnc.github.io/portfolio/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/stefania-lo-bianco/
+X-SOCIALPROFILE;TYPE=behance:https://www.behance.net/stefanialobiancobe
+NOTE:Portfolio: stefania-lbnc.github.io/portfolio · Behance: behance.net/stefanialobiancobe
+END:VCARD
