@@ -45,7 +45,7 @@
     .role { margin-top: 1rem; font-size: 0.95rem; }
 
     /* Parte bassa: nero, con il taglio diagonale */
-    .bottom { flex: 1; margin-top: -3.2rem; background: var(--ink); color: var(--floral); clip-path: polygon(0 0, 100% 3.2rem, 100% 100%, 0 100%); padding: 4.4rem var(--pad) calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2.4rem; }
+    .bottom { flex: 1; margin-top: -3.2rem; background: var(--ink); color: var(--floral); clip-path: polygon(0 0, 100% 3.2rem, 100% 100%, 0 100%); padding: 4.4rem var(--pad) calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: flex-end; gap: 2.4rem; }
 
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     .btn { font: inherit; font-size: 0.8rem; text-transform: uppercase; text-align: left; border-radius: 0; padding: 0.9rem 1rem; cursor: pointer; border: 1px solid var(--vanilla); background: transparent; color: var(--vanilla); }
@@ -85,18 +85,18 @@
   </header>
 
   <section class="bottom">
-    <div class="actions">
-      <a class="btn primary" href="stefania-lo-bianco.vcf" download>Salva contatto <span aria-hidden="true">↓</span></a>
-      <button type="button" class="btn" id="share">Condividi</button>
-      <button type="button" class="btn" id="showQr">Mostra QR</button>
-    </div>
-
     <ul class="links">
       <li><a href="mailto:lobiancostefania@gmail.com"><span class="menu">Email</span><span class="soft">lobiancostefania@gmail.com</span></a></li>
       <li><a href="../"><span class="menu">Portfolio</span><span aria-hidden="true">→</span></a></li>
       <li><a href="https://www.linkedin.com/in/stefania-lo-bianco/" target="_blank" rel="noopener"><span class="menu">LinkedIn</span><span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.behance.net/stefanialobiancobe" target="_blank" rel="noopener"><span class="menu">Bēhance</span><span aria-hidden="true">↗</span></a></li>
     </ul>
+
+    <div class="actions">
+      <a class="btn primary" href="stefania-lo-bianco.vcf" download>Salva contatto <span aria-hidden="true">↓</span></a>
+      <button type="button" class="btn" id="share">Condividi</button>
+      <button type="button" class="btn" id="showQr">Mostra QR</button>
+    </div>
   </section>
 </main>
 
