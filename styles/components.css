@@ -51,7 +51,8 @@
 .hero-slide.s2 { color: var(--floral); clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
 .hero-slide .name { margin: 0 0 1.6rem; }
 .hero-sub { margin: 1.6rem 0 0; text-align: center; }
-.hero-note { margin: 2.4rem 0 0; max-width: 46ch; line-height: 1.6; text-align: center; }
+/* One line where it fits; on narrow screens two even lines, "UX/UI" never alone */
+.hero-note { margin: 2.4rem 0 0; line-height: 1.6; text-align: center; text-wrap: balance; }
 
 /* ---------- Manifesto + What I do ---------- */
 .after-hero { position: relative; z-index: 2; color: var(--floral); }

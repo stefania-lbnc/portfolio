@@ -26,7 +26,7 @@
     'A brief is a&nbsp;starting point,<span class="sr-only"> not an answer.</span>': 'Un brief è dove si comincia,<span class="sr-only"> non dove si arriva.</span>',
     'not an answer.': 'non dove si arriva.',
     'Graphic designer — Rome': 'Graphic designer — Roma',
-    '8+ years in editorial, branding, advertising and UX/UI.': 'Da più di 8 anni tra editoria, branding, pubblicità e UX/UI.',
+    '8+ years in editorial, branding, advertising and&nbsp;UX/UI.': 'Da più di 8 anni tra editoria, branding, pubblicità e&nbsp;UX/UI.',
 
     /* Manifesto */
     'Just behind the obvious.': 'Appena oltre l’ovvio.',
