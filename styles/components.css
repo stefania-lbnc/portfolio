@@ -16,8 +16,9 @@
 .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; padding: 1rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; color: var(--ink); }
 .site-footer a { font-size: 0.75rem; line-height: 1.6; }
 .footer-chevron { font: inherit; font-size: 1.2rem; line-height: 1; color: inherit; background: none; border: 0; padding: 0.4rem 0.6rem; cursor: pointer; }
-.fc-arrow { display: inline-block; transition: transform 0.3s ease; }
-.footer-chevron.is-up .fc-arrow { transform: rotate(180deg); }
+/* Material Symbols arrow (points up): turned down for "next section", back up at the end for "back to top" */
+.fc-arrow { display: inline-block; font-size: 1.4rem; line-height: 1; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; transform: rotate(180deg); transition: transform 0.3s ease; }
+.footer-chevron.is-up .fc-arrow { transform: none; }
 .fc-burger { display: none; position: relative; width: 22px; height: 14px; }
 .fc-burger i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.3s ease, opacity 0.2s ease; }
 .fc-burger i:nth-child(1) { top: 0; }
