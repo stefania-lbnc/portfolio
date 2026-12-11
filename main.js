@@ -12,6 +12,8 @@
   var s1 = $('heroSlide1'), s2 = $('heroSlide2'), card = $('contact'), tail = $('worksTail');
   var footerEls = document.querySelectorAll('#siteFooter [data-fe]');
   var footerBox = document.getElementById('siteFooter');
+  // Text set from script follows the language switch (i18n.js)
+  var tr = function (en) { return window.I18N ? window.I18N.t(en) : en; };
 
   function geo() {
     var top = trackLeft.offsetTop, h = trackLeft.getBoundingClientRect().height;
@@ -35,7 +37,8 @@
   function hero(pct) {
     var ih = window.innerHeight, iw = window.innerWidth, g = geo();
     var c = lerp(0.95, 0.05, pct) * ih;
-    var half = (g.h / 4) * (1 - 2 * pct);
+    // Diagonal slope stays as designed (half the screen height), independent of the frame lines' length
+    var half = (ih * 0.5 / 4) * (1 - 2 * pct);
     var tl = ((c - half) / ih) * 100, tr = ((c + half) / ih) * 100;
     var edgeY = function (x) { return (tl + (tr - tl) * x / iw) / 100 * ih; };
     var lx = markerLeft.getBoundingClientRect().left + 3.5;
@@ -64,7 +67,7 @@
     var p = clamp01(past / (ih * 0.4));
     if (p >= 1) bgSplit.style.clipPath = 'none';
     else {
-      var c = 0.05 * ih, h = -(g.h / 4);
+      var c = 0.05 * ih, h = -(ih * 0.5 / 4);
       var el = ((c - h) / ih) * 100, er = ((c + h) / ih) * 100;
       bgSplit.style.clipPath = 'polygon(0% ' + lerp(el, -15, p) + '%, 100% ' + lerp(er, -15, p) + '%, 100% 100%, 0% 100%)';
     }
@@ -159,7 +162,7 @@
   // Contact: copy email
   var copyBtn = $('copyEmail'), t;
   copyBtn.addEventListener('click', function () {
-    var done = function () { copyBtn.textContent = 'Copied ✓'; clearTimeout(t); t = setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 1600); };
+    var done = function () { copyBtn.textContent = tr('Copied ✓'); clearTimeout(t); t = setTimeout(function () { copyBtn.textContent = tr('Copy email'); }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText('lobiancostefania@gmail.com').then(done, done); else done();
   });
 
@@ -173,7 +176,7 @@
     var aboutTop = $('about').getBoundingClientRect().top + window.scrollY;
     var lx = label.getBoundingClientRect().left;
     var pinEnd = heroPin.offsetTop + heroPin.offsetHeight;
-    var c = 0.05 * ih, h = -(g.h / 4);
+    var c = 0.05 * ih, h = -(ih * 0.5 / 4);
     var el = ((c - h) / ih) * 100, er = ((c + h) / ih) * 100;
     for (var off = 64; off <= ih * 0.5; off += 4) {
       var y = aboutTop - off, p = clamp01((y - pinEnd) / (ih * 0.4));
@@ -243,13 +246,13 @@
     if (small.matches) {
       nextBtn.classList.remove('is-up');
       nextBtn.setAttribute('aria-expanded', menuOpen() ? 'true' : 'false');
-      nextBtn.setAttribute('aria-label', menuOpen() ? 'Close menu' : 'Open menu');
+      nextBtn.setAttribute('aria-label', tr(menuOpen() ? 'Close menu' : 'Open menu'));
       return;
     }
     nextBtn.removeAttribute('aria-expanded');
     var up = nextHash() === '#top';
     nextBtn.classList.toggle('is-up', up);
-    nextBtn.setAttribute('aria-label', up ? 'Back to top' : 'Next section');
+    nextBtn.setAttribute('aria-label', tr(up ? 'Back to top' : 'Next section'));
   }
   nextBtn.addEventListener('click', function () {
     if (small.matches) setMenu(!menuOpen());
@@ -268,6 +271,7 @@
   var onSmallChange = function () { if (!small.matches && menuOpen()) setMenu(false); syncArrow(); };
   if (small.addEventListener) small.addEventListener('change', onSmallChange); else small.addListener(onSmallChange);
   window.addEventListener('scroll', syncArrow, { passive: true });
+  window.addEventListener('langchange', syncArrow);
   syncArrow();
 
   document.querySelectorAll('#siteFooter a[href^="#"]').forEach(function (a) {

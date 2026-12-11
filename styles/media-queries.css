@@ -20,7 +20,6 @@
 /* Mobile */
 @media (max-width: 720px) {
   :root { --side: 1.4rem; --inset: 1rem; }
-  .role { font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.05; max-width: 16ch; }
   .tension { font-size: 1.2rem; }
   /* Project pages: same menu button and panel as the home */
   .project-footer { justify-content: center; padding: 0.3rem var(--side); }
@@ -30,6 +29,7 @@
   .project-footer .menu-btn { color: inherit; }
   body.porcelain .mobile-menu { padding-left: var(--side); padding-right: var(--side); }
   .img-row { gap: 0.8rem; }
+  .role { font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.05; max-width: 16ch; }
   /* Works index: image above the title */
   .work-row:not(.work-th) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "thumb" "main"; row-gap: 0.9rem; }
   /* Footer: the arrow becomes the menu button; the four links move into the panel */
@@ -52,6 +52,7 @@
   .mobile-menu.is-dark { background: var(--ink); color: var(--floral); }
   .site-footer.menu-open.menu-dark [data-fe] { color: var(--floral) !important; }
   .mobile-menu a { display: block; padding: 0.6rem 0; }
+  .facts { flex-direction: column; }
   /* Contacts: one column — copy button, then each link on its own line */
   .contact-row { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .contact-links { flex-direction: column; gap: 0.4rem; }
@@ -60,4 +61,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu, .fc-burger i, .fc-arrow { transition: none; }
+}
+
+/* Facts: when four items no longer fit on one line, a tidy 2 × 2 grid */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .facts { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* Manifesto in one column (tablet and mobile): How I work, Background, then Day to day */
+@media (max-width: 875px) {
+  .about-cols { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "text" "side" "tools"; row-gap: 0.6rem; }
+  .about-main { display: contents; }
+  .about-main > .menu { grid-area: label; }
+  .about-main > p:not(.menu):not(.tools) { grid-area: text; }
+  .about-side { grid-area: side; margin-top: 1.8rem; }
+  .about-main > .tools { grid-area: tools; margin-top: 1.8rem; }
 }

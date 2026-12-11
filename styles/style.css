@@ -20,7 +20,7 @@ img { max-width: 100%; }
 a, a:visited { color: inherit; text-decoration: none; transition: color 0.5s ease; }
 a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
-p { margin: 0; font-size: 0.8rem; font-weight: normal; line-height: 1.6; text-align: left; }
+p { margin: 0; font-size: 0.8rem; font-weight: normal; line-height: 1.6; text-align: left; text-wrap: pretty; } /* no single word alone on the last line */
 .menu { font-size: 0.8rem; font-weight: normal; text-transform: uppercase; text-align: left; }
 .name { margin: 0; font-size: 1.6rem; font-weight: normal; text-transform: uppercase; line-height: 1.2; }
 .areas { font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; text-transform: uppercase; line-height: 1.1; }
@@ -29,3 +29,6 @@ p { margin: 0; font-size: 0.8rem; font-weight: normal; line-height: 1.6; text-al
 .soft { opacity: 0.75; }
 h1.name, h2.menu { margin: 0; font-weight: normal; }
 h2.menu { font-size: 0.8rem; }
+
+/* Text read by screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

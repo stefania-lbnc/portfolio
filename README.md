@@ -10,6 +10,7 @@ Tutto vanilla: HTML, CSS, JS. Niente build, niente dipendenze.
 - `main.js` — home (sostituisce `components.js` sulla home)
 - `project.js` — pagine progetto
 - `transition.js` — passaggio home ↔ progetto
+- `card/` — biglietto da visita digitale (`/portfolio/card/`): contatti, file `.vcf` da salvare, QR a tutto schermo. `noindex`, non collegato dal sito
 - `assets/` — solo i file nuovi o modificati (le altre immagini restano quelle già nel repo)
 
 ## Passaggi

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stefania Lo Bianco — Graphic &amp; visual designer</title>
-  <meta name="description" content="Graphic &amp; visual designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to in-house roles.">
+  <title>Stefania Lo Bianco — Graphic designer</title>
+  <meta name="description" content="Graphic designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to full-time roles, in-house or in a studio." data-i18n-attr="content">
   <link rel="canonical" href="https://stefania-lbnc.github.io/portfolio/">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://stefania-lbnc.github.io/portfolio/">
   <meta property="og:site_name" content="Stefania Lo Bianco">
   <meta name="theme-color" content="#EDDCA0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Stefania Lo Bianco","jobTitle":"Graphic & visual designer","url":"https://stefania-lbnc.github.io/portfolio/","image":"https://stefania-lbnc.github.io/portfolio/assets/og/og-home.png","email":"mailto:lobiancostefania@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rome","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/stefania-lo-bianco/","https://www.behance.net/stefanialobiancobe"],"knowsAbout":["Editorial design","Brand identity","Advertising","UX/UI design"]}</script>
-  <meta property="og:title" content="Stefania Lo Bianco — Graphic &amp; visual designer">
-  <meta property="og:description" content="Graphic &amp; visual designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to in-house roles.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Stefania Lo Bianco","jobTitle":"Graphic designer","url":"https://stefania-lbnc.github.io/portfolio/","image":"https://stefania-lbnc.github.io/portfolio/assets/og/og-home.png","email":"mailto:lobiancostefania@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rome","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/stefania-lo-bianco/","https://www.behance.net/stefanialobiancobe"],"knowsAbout":["Editorial design","Brand identity","Advertising","UX/UI design"]}</script>
+  <meta property="og:title" content="Stefania Lo Bianco — Graphic designer">
+  <meta property="og:description" content="Graphic designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to full-time roles, in-house or in a studio." data-i18n-attr="content">
   <meta property="og:image" content="https://stefania-lbnc.github.io/portfolio/assets/og/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=keyboard_arrow_up&display=block">
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/media-queries.css">
@@ -42,30 +43,34 @@
 <svg class="sweep" aria-hidden="true"><line id="sweepLine" x1="0" y1="0" x2="0" y2="0"></line></svg>
 
 <footer id="siteFooter" class="site-footer">
-  <a href="#top" data-fe>Home</a>
-  <a href="#about" data-fe>Manifesto</a>
-  <button type="button" id="footerNext" data-fe class="footer-chevron" aria-label="Next section" aria-controls="mobileMenu"><span class="fc-arrow" aria-hidden="true">⌄</span><span class="fc-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
-  <a href="#projects" data-fe>Works</a>
-  <a href="#contact" data-fe>Contact</a>
+  <a href="#top" data-fe data-i18n>Home</a>
+  <a href="#about" data-fe data-i18n>Manifesto</a>
+  <button type="button" id="footerNext" data-fe class="footer-chevron" aria-label="Next section" aria-controls="mobileMenu"><span class="fc-arrow material-symbols-outlined" aria-hidden="true" data-icon="keyboard_arrow_up"></span><span class="fc-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <a href="#projects" data-fe data-i18n>Works</a>
+  <a href="#contact" data-fe data-i18n>Contact</a>
 </footer>
 
 <nav id="mobileMenu" class="mobile-menu" aria-label="Menu" aria-hidden="true">
-  <a class="menu" href="#top">Home</a>
-  <a class="menu" href="#about">Manifesto</a>
-  <a class="menu" href="#projects">Works</a>
-  <a class="menu" href="#contact">Contact</a>
+  <a class="menu" href="#top" data-i18n>Home</a>
+  <a class="menu" href="#about" data-i18n>Manifesto</a>
+  <a class="menu" href="#projects" data-i18n>Works</a>
+  <a class="menu" href="#contact" data-i18n>Contact</a>
+  <span class="menu-sep" aria-hidden="true"></span>
+  <p class="menu lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label"><button type="button" data-lang-set="en">English</button><span aria-hidden="true"> / </span><button type="button" data-lang-set="it">Italiano</button></p>
 </nav>
 
 <div id="heroPin" class="hero-pin">
   <div id="top" class="hero-stage">
     <div id="heroSlide1" class="hero-slide s1">
       <h1 class="name">Stefania Lo Bianco</h1>
-      <p class="role">Design begins with curiosity</p>
-      <p class="menu hero-sub">Graphic &amp; visual designer — Rome</p>
+      <p class="role" data-i18n>A brief is a&nbsp;starting point,<span class="sr-only"> not an answer.</span></p>
+      <p class="menu hero-sub" data-i18n>Graphic designer — Rome</p>
+      <p class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label"><button type="button" data-lang-set="en">English</button><span aria-hidden="true"> / </span><button type="button" data-lang-set="it">Italiano</button></p>
     </div>
     <div id="heroSlide2" class="hero-slide s2" aria-hidden="true">
-      <p class="role">and is built with method.</p>
-      <p class="menu hero-note">8+ years in editorial, branding, advertising and UX/UI.<br>Open to in-house roles.</p>
+      <p class="role" data-i18n>not an answer.</p>
+      <p class="menu hero-note" data-i18n>8+ years in editorial, branding, advertising and&nbsp;UX/UI.</p>
+      <p class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label"><button type="button" data-lang-set="en" tabindex="-1">English</button><span aria-hidden="true"> / </span><button type="button" data-lang-set="it" tabindex="-1">Italiano</button></p>
     </div>
   </div>
 </div>
@@ -74,33 +79,34 @@
   <div class="wrap">
     <div class="about-stack">
       <section id="about" class="about">
-        <h2 class="menu">Manifesto</h2>
-        <p class="big-p">Just behind the obvious.</p>
+        <h2 class="menu" data-i18n>Manifesto</h2>
+        <p class="big-p" data-i18n>Just behind the obvious.</p>
         <div class="about-cols">
           <div class="about-main">
-            <p class="menu">How I work</p>
-            <p>Give me a brief for a pastry shop and I probably won't start with the croissant. I'll go looking for what's standing behind it — the ingredient, the ritual, a Sunday morning — and build from there. The obvious answer is easy to find; I'm more interested in what's just behind it.<br>That same instinct is what pulls me toward UX/UI right now — where structure has to work for how something feels, not just how it's organized. Making something intuitive without going sterile is the kind of puzzle I can't leave alone.<br><br>Day to day: Figma, InDesign, Illustrator, Photoshop — solo or as part of a team, either works.</p>
+            <p class="menu" data-i18n>How I work</p>
+            <p data-i18n>Give me a brief for a pastry shop and I probably won't start with the croissant. I'll go looking for what's standing behind it — the ingredient, the ritual, a Sunday morning — and build from there. The obvious answer is easy to find; I'm more interested in what's just behind it.<br>That same instinct is what pulls me toward UX/UI right now — where structure has to work for how something feels, not just how it's organized. Making something intuitive without going sterile is the kind of puzzle I can't leave alone.</p>
+            <p class="tools" data-i18n>Day to day: Figma, InDesign, Illustrator, Photoshop, Affinity, HTML and CSS — solo or as part of a team, either works.</p>
           </div>
           <div class="about-side">
-            <p class="menu">Background</p>
-            <p>I started in Industrial Design at La Sapienza in Rome — but somewhere between typography and grid systems, I found the thing I couldn't put down.<br>Since then I've moved between editorial, advertising, and digital, always chasing that moment where clarity turns into a double take. One of my recent projects was redesigning the Egyptian Academy's magazine — giving an institution with decades of history a look that feels current.</p>
+            <p class="menu" data-i18n>Background</p>
+            <p data-i18n>I started in Industrial Design at La Sapienza in Rome — but somewhere between typography and grid systems, I found the thing I couldn't put down.<br>Since then I've moved between editorial, advertising, and digital, always chasing that moment where clarity turns into a double take. For nearly eight years I led the creative team at the Accademia di Belle Arti d'Egitto a Roma, including the redesign of its magazine.</p>
           </div>
         </div>
-        <img class="signature" src="assets/signature-floral.png" alt="Stefania Lo Bianco — signature">
+        <img class="signature" src="assets/signature-floral.png" alt="Stefania Lo Bianco — signature" data-i18n-attr="alt">
         <div class="facts">
-          <div><span>Based</span><span>Rome, Italy</span></div>
-          <div><span>Experience</span><span>8+ years — editorial, branding, advertising, UX/UI</span></div>
-          <div><span>Looking for</span><span>An in-house role, full-time</span></div>
-          <div><span>Résumé</span><a href="assets/Stefania%20Lo%20Bianco%20Resume.pdf" target="_blank">Download PDF ↓</a></div>
+          <div><span data-i18n>Based</span><span data-i18n>Rome, Italy</span></div>
+          <div><span data-i18n>Experience</span><span data-i18n>8+ years — editorial, branding, advertising, UX/UI</span></div>
+          <div><span data-i18n>Looking for</span><span data-i18n>A full-time role, in-house or studio</span></div>
+          <div><span data-i18n>Résumé</span><a href="assets/Stefania_Lo_Bianco_Resume.pdf" target="_blank" data-i18n data-i18n-attr="href">Download PDF ↓</a></div>
         </div>
       </section>
       <section class="skills">
-        <h2 class="menu">What I do</h2>
+        <h2 class="menu" data-i18n>What I do</h2>
         <div class="skills-grid">
-          <div><div class="name">Editorial</div><p>Layouts are invisible when they work — you just read. I design for rhythm and hierarchy, so the content always leads.</p></div>
-          <div><div class="name">Identity</div><p>A logo should work in one colour, at any size, and still feel like it means something. I focus on marks that are distinctive without trying too hard.</p></div>
-          <div><div class="name">Promotional</div><p>Visual communication that earns attention without shouting. Simple ideas, executed well — that's what sticks.</p></div>
-          <div><div class="name">UX/UI</div><p>Where structure meets feeling. I'm drawn to interfaces that guide you without you noticing — intuitive, not sterile.</p></div>
+          <div><div class="name" data-i18n>Editorial</div><p data-i18n>Layouts are invisible when they work — you just read. I design for rhythm and hierarchy, so the content always leads.</p></div>
+          <div><div class="name" data-i18n>Identity</div><p data-i18n>A logo should work in one colour, at any size, and still mean something. I keep marks simple enough to survive every use.</p></div>
+          <div><div class="name" data-i18n>Promotional</div><p data-i18n>Communication that earns attention instead of demanding it. One clear idea, executed well.</p></div>
+          <div><div class="name">UX/UI</div><p data-i18n>Where structure meets feeling. Interfaces that guide you so quietly you don't notice them.</p></div>
         </div>
       </section>
     </div>
@@ -109,80 +115,80 @@
   <div id="worksTail" class="works-tail">
     <section id="projects" class="works">
       <div class="works-head">
-        <h2 class="menu">Selected works</h2>
-        <p class="menu soft">07 projects · 2017–2026</p>
+        <h2 class="menu" data-i18n>Selected works</h2>
+        <p class="menu soft" data-i18n>07 projects · 2017–2026</p>
       </div>
       <div class="works-cols">
         <div class="works-list">
-          <div class="work-row work-th" aria-hidden="true"><span>Project · outcome</span><span class="work-disc">Discipline · client</span><span class="work-year">Year</span></div>
+          <div class="work-row work-th" aria-hidden="true"><span data-i18n>Project · outcome</span><span class="work-disc" data-i18n>Discipline · client</span><span class="work-year" data-i18n>Year</span></div>
       <a class="work-row" href="blindex.html" data-i="0">
         <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/blindex.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Blindex</span>
-          <span class="work-outcome">Approved by the client — launch pending.</span>
+          <span class="work-outcome" data-i18n>Approved by the client — launch pending.</span>
           <span class="work-inline">Brand identity · 2026</span>
         </span>
-        <span class="work-disc"><span>Brand identity</span><span>Blindex S.p.A. · Commission</span></span>
+        <span class="work-disc"><span>Brand identity</span><span data-i18n>Blindex S.p.A. · Commission</span></span>
         <span class="work-year">2026</span>
       </a>
       <a class="work-row" href="magazine.html" data-i="1">
         <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/magazine.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">A.D.E. Magazine</span>
-          <span class="work-outcome">Redesign carried through four+ published issues.</span>
-          <span class="work-inline">Editorial · 2021</span>
+          <span class="work-outcome" data-i18n>Redesign used across at least four published issues.</span>
+          <span class="work-inline" data-i18n>Editorial · 2021</span>
         </span>
-        <span class="work-disc"><span>Editorial</span><span>Egyptian Academy in Rome</span></span>
+        <span class="work-disc"><span data-i18n>Editorial</span><span data-i18n>Egyptian Academy in Rome</span></span>
         <span class="work-year">2021</span>
       </a>
       <a class="work-row" href="equipe.html" data-i="2">
         <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/equipe.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Equipe</span>
-          <span class="work-outcome">Identity in use since 2023.</span>
+          <span class="work-outcome" data-i18n>Identity in use since 2023.</span>
           <span class="work-inline">Brand identity · 2023</span>
         </span>
-        <span class="work-disc"><span>Brand identity</span><span>Equipe Studio Architettura · Commission</span></span>
+        <span class="work-disc"><span>Brand identity</span><span data-i18n>Equipe Studio Architettura · Commission</span></span>
         <span class="work-year">2023</span>
       </a>
       <a class="work-row" href="lope.html" data-i="3">
         <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/lope.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">LØPE</span>
-          <span class="work-outcome">Case study with an interactive Figma prototype.</span>
+          <span class="work-outcome" data-i18n>Case study with an interactive Figma prototype.</span>
           <span class="work-inline">UX/UI · 2022</span>
         </span>
-        <span class="work-disc"><span>UX/UI</span><span>Self-initiated · Google UX Design Certificate</span></span>
+        <span class="work-disc"><span>UX/UI</span><span data-i18n>Self-initiated · Google UX Design Certificate</span></span>
         <span class="work-year">2022</span>
       </a>
       <a class="work-row" href="terraviva.html" data-i="4">
         <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/terraviva.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Terraviva</span>
-          <span class="work-outcome">Contest entry.</span>
+          <span class="work-outcome" data-i18n>Contest entry.</span>
           <span class="work-inline">Brand identity · 2024</span>
         </span>
-        <span class="work-disc"><span>Brand identity</span><span>Self-initiated · with Leandro Marin</span></span>
+        <span class="work-disc"><span>Brand identity</span><span data-i18n>Self-initiated · with Leandro Marin</span></span>
         <span class="work-year">2024</span>
       </a>
       <a class="work-row" href="iccrom.html" data-i="5">
         <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/iccrom.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">ICCROM</span>
-          <span class="work-outcome">Printed and used at the event.</span>
+          <span class="work-outcome" data-i18n>Printed and used at the event.</span>
           <span class="work-inline">Poster · 2018</span>
         </span>
-        <span class="work-disc"><span>Poster</span><span>ICCROM × Egyptian Academy in Rome</span></span>
+        <span class="work-disc"><span>Poster</span><span data-i18n>ICCROM × Egyptian Academy in Rome</span></span>
         <span class="work-year">2018</span>
       </a>
       <a class="work-row" href="frimm.html" data-i="6">
         <span class="work-thumb" aria-hidden="true"><img src="assets/thumbs/frimm.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span>
         <span class="work-main">
           <span class="areas">Frimm</span>
-          <span class="work-outcome">In use across the agency's branch network.</span>
+          <span class="work-outcome" data-i18n>In use across the agency's branch network.</span>
           <span class="work-inline">Logo · 2017</span>
         </span>
-        <span class="work-disc"><span>Logo</span><span>FRIMM · via Walk In Advertising</span></span>
+        <span class="work-disc"><span>Logo</span><span data-i18n>FRIMM · via Walk In Advertising</span></span>
         <span class="work-year">2017</span>
       </a>
         </div>
@@ -193,10 +199,10 @@
             <img width="1200" height="1800" src="assets/equipe/equipe-BC01.webp" alt="" data-i="2" loading="lazy">
             <img width="1800" height="1800" src="assets/lope/lope-01-iphone-stones.jpg" alt="" data-i="3" loading="lazy">
             <img width="1924" height="2874" src="assets/terraviva/terraviva-preview-v2.webp" alt="" data-i="4" loading="lazy">
-            <img width="5098" height="3379" src="assets/iccrom/iccrom-og-poster.jpg" alt="" data-i="5" loading="lazy">
+            <img width="1800" height="1193" src="assets/iccrom/iccrom-og-poster.webp" alt="" data-i="5" loading="lazy">
             <img width="1800" height="1200" src="assets/frimm/frimm-02-brochure.webp" alt="" data-i="6" loading="lazy">
           </div>
-          <div class="preview-label"><span id="previewLabel">Blindex</span><span class="preview-cta">View project →</span></div>
+          <div class="preview-label"><span id="previewLabel">Blindex</span><span class="preview-cta" data-i18n>View project →</span></div>
         </a>
       </div>
     </section>
@@ -204,16 +210,16 @@
 
   <section id="contact" class="contact">
     <div class="contact-inner">
-      <h2 class="menu">Contact</h2>
+      <h2 class="menu" data-i18n>Contact</h2>
       <div class="contact-head">
-        <p class="big-p">Get in touch</p>
-        <p class="contact-note">I'm looking for a full-time role in a studio or an in-house team. Email is the quickest way to reach me.</p>
+        <p class="big-p" data-i18n>Get in touch</p>
+        <p class="contact-note" data-i18n>In a studio or an in-house team.<br>Email is the quickest way to reach me.</p>
       </div>
       <a class="contact-mail" href="mailto:lobiancostefania@gmail.com">lobiancostefania@<wbr>gmail.com</a>
       <div class="contact-row">
-        <button type="button" id="copyEmail" class="copy-btn" aria-live="polite">Copy email</button>
+        <button type="button" id="copyEmail" class="copy-btn" aria-live="polite" data-i18n>Copy email</button>
         <div class="contact-links">
-          <a href="assets/Stefania%20Lo%20Bianco%20Resume.pdf" target="_blank">Résumé (PDF) ↓</a>
+          <a href="assets/Stefania_Lo_Bianco_Resume.pdf" target="_blank" data-i18n data-i18n-attr="href">Résumé (PDF) ↓</a>
           <a href="https://www.linkedin.com/in/stefania-lo-bianco/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="https://www.behance.net/stefanialobiancobe" target="_blank" rel="noopener">Bēhance ↗</a>
         </div>
@@ -222,6 +228,7 @@
   </section>
 </div>
 
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

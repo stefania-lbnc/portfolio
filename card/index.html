@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stefania Lo Bianco — Graphic designer</title>
+  <meta name="description" content="Graphic designer a Roma. Contatti e portfolio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#EDDCA0">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://stefania-lbnc.github.io/portfolio/card/">
+  <meta property="og:title" content="Stefania Lo Bianco — Graphic designer">
+  <meta property="og:description" content="Contatti e portfolio.">
+  <meta property="og:image" content="https://stefania-lbnc.github.io/portfolio/assets/og/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/yellow-fav-icon.svg" type="image/svg+xml">
+  <script>
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('intro');
+    }
+  </script>
+  <style>
+    /* Biglietto da visita digitale — pagina a sé, non usa il CSS del portfolio.
+       Piatto: angoli vivi, bordi 1px, nessuna ombra. Diagonale come la card Contatti. */
+    :root {
+      --vanilla: #EDDCA0;
+      --ink: #110E03;
+      --floral: #FCF9EE;
+      --pad: 1.6rem;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Montserrat, sans-serif; color: var(--ink); background: var(--ink); min-height: 100svh; }
+    a, a:visited { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+    p { margin: 0; text-wrap: pretty; }
+    .menu { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.02em; }
+
+    .card { max-width: 30rem; margin: 0 auto; min-height: 100svh; display: flex; flex-direction: column; background: var(--vanilla); overflow: hidden; }
+
+    /* Parte alta: vaniglia */
+    .top { min-height: 46svh; background: var(--vanilla); padding: calc(var(--pad) + env(safe-area-inset-top)) var(--pad) 6rem; display: flex; flex-direction: column; justify-content: flex-end; }
+    .top .menu { display: flex; justify-content: space-between; }
+    .name { margin: 1.6rem 0 0; font-size: clamp(2.8rem, 14vw, 4rem); font-weight: 900; line-height: 0.86; text-transform: uppercase; }
+    .role { margin-top: 1rem; font-size: 0.95rem; }
+
+    /* Parte bassa: nero, con il taglio diagonale */
+    .bottom { flex: 1; margin-top: -3.2rem; background: var(--ink); color: var(--floral); clip-path: polygon(0 0, 100% 3.2rem, 100% 100%, 0 100%); padding: 4.4rem var(--pad) calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: flex-end; gap: 2.4rem; }
+
+    /* Intro, come la home: prima solo il nome, poi il nero sale e la linea si inclina */
+    .intro .pack { transform: translateY(var(--lift, 0px)); }
+    .intro:not(.ready) .pack { visibility: hidden; }
+    .intro.is-in .pack { transform: none; transition: transform 1.1s cubic-bezier(0.45, 0, 0.55, 1); }
+    .intro .bottom { transform: translateY(100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transition: transform 1.1s cubic-bezier(0.45, 0, 0.55, 1), clip-path 1.1s cubic-bezier(0.45, 0, 0.55, 1); }
+    .intro.is-in .bottom { transform: none; clip-path: polygon(0 0, 100% 3.2rem, 100% 100%, 0 100%); }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .btn { font: inherit; font-size: 0.8rem; text-transform: uppercase; text-align: left; border-radius: 0; padding: 0.9rem 1rem; cursor: pointer; border: 1px solid var(--vanilla); background: transparent; color: var(--vanilla); }
+    .btn.primary { grid-column: 1 / -1; background: var(--vanilla); color: var(--ink); font-weight: 700; display: flex; justify-content: space-between; }
+    .btn:hover { background: var(--vanilla); color: var(--ink); }
+    .btn.primary:hover { background: transparent; color: var(--vanilla); }
+
+    .links { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(252, 249, 238, 0.2); }
+    .links a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(252, 249, 238, 0.2); transition: color 0.3s ease; }
+    .links a:hover { color: var(--vanilla); }
+    .links .soft { opacity: 0.6; font-size: 0.75rem; text-transform: none; }
+
+
+
+    /* QR a tutto schermo, da mostrare dal telefono */
+    .qr { border: 0; padding: 0; margin: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; background: var(--floral); color: var(--ink); }
+    .qr[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; }
+    .qr::backdrop { background: var(--floral); }
+    .qr img { width: min(72vw, 20rem); height: auto; image-rendering: pixelated; }
+    .qr p { text-align: center; }
+    .qr .btn { color: var(--ink); border-color: var(--ink); }
+    .qr .btn:hover { background: var(--ink); color: var(--floral); }
+
+    @media (min-width: 31rem) {
+      body { padding: 2.4rem 0; }
+      .card { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="card">
+  <header class="top">
+    <div class="pack">
+    <p class="menu"><span>Graphic designer</span><span>Roma</span></p>
+    <h1 class="name">Stefania<br>Lo Bianco</h1>
+    <p class="role">Editoria, branding, pubblicità e&nbsp;UX/UI.</p>
+    </div>
+  </header>
+
+  <section class="bottom">
+    <ul class="links">
+      <li><a href="mailto:lobiancostefania@gmail.com"><span class="menu">Email</span><span class="soft">lobiancostefania@gmail.com</span></a></li>
+      <li><a href="../"><span class="menu">Portfolio</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="https://www.linkedin.com/in/stefania-lo-bianco/" target="_blank" rel="noopener"><span class="menu">LinkedIn</span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.behance.net/stefanialobiancobe" target="_blank" rel="noopener"><span class="menu">Bēhance</span><span aria-hidden="true">↗</span></a></li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn primary" href="stefania-lo-bianco.vcf" download>Salva contatto <span aria-hidden="true">↓</span></a>
+      <button type="button" class="btn" id="share">Condividi</button>
+      <button type="button" class="btn" id="showQr">Mostra QR</button>
+    </div>
+  </section>
+</main>
+
+<dialog class="qr" id="qr" aria-label="Codice QR">
+  <img src="qr.svg" alt="Codice QR che apre questa pagina">
+  <p class="menu">Inquadra per aprire il biglietto</p>
+  <button type="button" class="btn" id="closeQr">Chiudi</button>
+</dialog>
+
+<script>
+  (function () {
+    // Intro: nome, ruolo e sottotitolo partono al centro dello schermo, poi salgono insieme al nero
+    var root = document.documentElement;
+    if (root.classList.contains('intro')) {
+      var pack = document.querySelector('.pack');
+      var r = pack.getBoundingClientRect();
+      pack.style.setProperty('--lift', (window.innerHeight / 2 - (r.top + r.height / 2)) + 'px');
+      root.classList.add('ready');
+      setTimeout(function () { root.classList.add('is-in'); }, 1200);
+    }
+
+    var url = 'https://stefania-lbnc.github.io/portfolio/card/';
+    var share = document.getElementById('share');
+    var qr = document.getElementById('qr');
+
+    share.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: 'Stefania Lo Bianco — Graphic designer', url: url }).catch(function () {});
+        return;
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+          share.textContent = 'Link copiato';
+          setTimeout(function () { share.textContent = 'Condividi'; }, 2000);
+        });
+      }
+    });
+
+    document.getElementById('showQr').addEventListener('click', function () {
+      if (qr.showModal) qr.showModal(); else window.open('qr.svg', '_blank');
+    });
+    document.getElementById('closeQr').addEventListener('click', function () { qr.close(); });
+    qr.addEventListener('click', function (e) { if (e.target === qr) qr.close(); });
+  })();
+</script>
+</body>
+</html>
