@@ -35,6 +35,8 @@
 .lang-switch button[aria-pressed="false"], .lang-switch span { opacity: 0.55; }
 .lang-switch button:hover { opacity: 1; }
 .mobile-menu .lang-switch { margin: 0; padding: 0.2rem 0; font-size: 0.8rem; }
+.project-footer .lang-switch { margin: 0; font-size: 0.75rem; line-height: 1.6; }
+.project-footer .lang-switch button { padding: 0 0.1rem; }
 
 .mobile-menu { display: none; }
 .project-footer .menu-btn { display: none; }
@@ -164,7 +166,7 @@
 .narrow-only { display: none; }
 .project-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; background: var(--paper); padding: 1.2rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; border-top: 1px solid rgba(17, 14, 3, 0.12); }
 .project-footer a { font-size: 0.75rem; }
-.project-nav, .footer-group { display: flex; gap: 2rem; }
+.project-nav, .footer-group { display: flex; gap: 2rem; align-items: center; }
 
 /* Short texts: balanced lines, so no word sits alone on the last line */
 .big-p, .facts span + span, .work-disc span { text-wrap: balance; }

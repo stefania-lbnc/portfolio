@@ -18,16 +18,17 @@
     var prev = PROJECTS[(i + n - 1) % n], next = PROJECTS[(i + 1) % n];
     footer.innerHTML =
       '<div class="footer-group">' +
-        '<a href="index.html" data-pt="back">Home</a>' +
-        '<a href="index.html#about">Manifesto</a>' +
+        '<a href="index.html" data-pt="back" data-i18n>Home</a>' +
+        '<a href="index.html#about" data-i18n>Manifesto</a>' +
       '</div>' +
-      '<nav class="project-nav" aria-label="Projects">' +
+      '<nav class="project-nav" aria-label="Projects" data-i18n-attr="aria-label">' +
         '<a href="' + prev[0] + '.html" data-pt="fwd">← ' + prev[1] + '</a>' +
         '<a href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>' +
       '</nav>' +
       '<div class="footer-group">' +
-        '<a href="index.html#projects">Works</a>' +
-        '<a href="index.html#contact">Contact</a>' +
+        '<a href="index.html#projects" data-i18n>Works</a>' +
+        '<a href="index.html#contact" data-i18n>Contact</a>' +
+        '<span class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label"><button type="button" data-lang-set="en">English</button><span aria-hidden="true"> / </span><button type="button" data-lang-set="it">Italiano</button></span>' +
       '</div>' +
       '<button type="button" class="footer-chevron menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">' +
         '<span class="fc-burger" aria-hidden="true"><i></i><i></i><i></i></span>' +
@@ -40,15 +41,19 @@
     menu.setAttribute('aria-label', 'Menu');
     menu.setAttribute('aria-hidden', 'true');
     menu.innerHTML =
-      '<a class="menu" href="index.html" data-pt="back">Home</a>' +
-      '<a class="menu" href="index.html#about">Manifesto</a>' +
-      '<a class="menu" href="index.html#projects">Works</a>' +
-      '<a class="menu" href="index.html#contact">Contact</a>' +
+      '<a class="menu" href="index.html" data-pt="back" data-i18n>Home</a>' +
+      '<a class="menu" href="index.html#about" data-i18n>Manifesto</a>' +
+      '<a class="menu" href="index.html#projects" data-i18n>Works</a>' +
+      '<a class="menu" href="index.html#contact" data-i18n>Contact</a>' +
       '<span class="menu-sep" aria-hidden="true"></span>' +
       '<a class="menu" href="' + prev[0] + '.html" data-pt="fwd">← ' + prev[1] + '</a>' +
-      '<a class="menu" href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>';
+      '<a class="menu" href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>' +
+      '<span class="menu-sep" aria-hidden="true"></span>' +
+      '<p class="menu lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label"><button type="button" data-lang-set="en">English</button><span aria-hidden="true"> / </span><button type="button" data-lang-set="it">Italiano</button></p>';
     footer.parentNode.insertBefore(menu, footer.nextSibling);
 
+    // Text set from script follows the language switch (i18n.js, loaded after this file)
+    var tr = function (en) { return window.I18N ? window.I18N.t(en) : en; };
     var btn = footer.querySelector('.menu-btn');
     var isOpen = function () { return menu.classList.contains('is-open'); };
     var setMenu = function (open) {
@@ -57,13 +62,15 @@
       footer.classList.toggle('menu-open', open);
       btn.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      btn.setAttribute('aria-label', tr(open ? 'Close menu' : 'Open menu'));
       document.documentElement.style.overflow = open ? 'hidden' : '';
       if (open) menu.querySelector('a').focus();
     };
     btn.addEventListener('click', function () { setMenu(!isOpen()); });
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setMenu(false); btn.focus(); } });
+    window.addEventListener('langchange', function () { btn.setAttribute('aria-label', tr(isOpen() ? 'Close menu' : 'Open menu')); });
+    window.addEventListener('load', function () { btn.setAttribute('aria-label', tr('Open menu')); });
     var small = window.matchMedia('(max-width: 720px)');
     var onChange = function () { if (!small.matches && isOpen()) setMenu(false); };
     if (small.addEventListener) small.addEventListener('change', onChange); else small.addListener(onChange);

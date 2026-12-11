@@ -94,6 +94,44 @@
     /* Résumé file: Italian CV in Italian, English résumé in English */
     'assets/Stefania_Lo_Bianco_Resume.pdf': 'assets/Stefania_Lo_Bianco_CV.pdf',
 
+    /* ---------- Project pages: shared ---------- */
+    'Projects': 'Progetti',
+    'Client': 'Cliente',
+    'Scope': 'Incarico',
+    'Titles': 'Titoli',
+    'Text': 'Testo',
+    '01 — Idea': '01 — Idea',
+    '02 — Execution': '02 — Realizzazione',
+    '03 — Outcome': '03 — Risultato',
+
+    /* ---------- Blindex ---------- */
+    'How do you make a technical product feel like a design choice?': 'Come trasformare un prodotto tecnico in una scelta di design?',
+    'Blindex S.p.A. — commission': 'Blindex S.p.A. — su commissione',
+    'Concept, logo, brand guidelines': 'Concept, logo, linee guida del marchio',
+    'Blindex makes custom roller blinds for offices, hotels, and commercial spaces — moving smoothly, quietly, always controlled. That gesture became the foundation for the logo, the tone, the palette: Dynamic Flow. The “e” carries the concept, its shape echoing the scrolling motion of a blind.':
+      'Blindex produce tende a rullo su misura per uffici, hotel e spazi commerciali: si muovono in modo fluido, silenzioso, sempre controllato. Da quel gesto nascono il logo, il tono e la palette: Dynamic Flow. La “e” porta il concetto, con una forma che richiama il movimento di una tenda che si avvolge.',
+    'Blindex makes custom roller blinds for offices, hotels, and commercial spaces — moving smoothly, quietly, always controlled. That gesture became the foundation for the logo, the tone, the palette: Dynamic Flow. The l and i join into a window with its blind; the “e” echoes the scrolling motion.':
+      'Blindex produce tende a rullo su misura per uffici, hotel e spazi commerciali: si muovono in modo fluido, silenzioso, sempre controllato. Da quel gesto nascono il logo, il tono e la palette: Dynamic Flow. La l e la i formano una finestra con la sua tenda; la “e” richiama il movimento che si avvolge.',
+    'Deep Black and Ardesia Red anchor the palette; Comfortaa sets the tone for titles, Source Sans Pro keeps the rest clean and unobtrusive.':
+      'Nero Profondo e Rosso Ardesia reggono la palette; Comfortaa dà il tono ai titoli, Source Sans Pro tiene il resto pulito e discreto.',
+    'One letter does all the work.': 'Tutto il lavoro lo fa una lettera.',
+    'The window hides in the l and i. The movement, in the e.': 'Nella l e nella i si nasconde la finestra. Nella e, il movimento.',
+    'Mark, compact variation, negative.': 'Marchio, variante compatta, negativo.',
+    'Warm enough to feel human.': 'Calda quanto basta per sembrare umana.',
+    'From the brand guidelines: clear space.': 'Dalle linee guida: l’area di rispetto.',
+    'Brand in use: business cards.': 'Il marchio in uso: biglietti da visita.',
+    'Blindex wordmark': 'Logotipo Blindex',
+    'Blindex wordmark detail': 'Dettaglio del logotipo Blindex',
+    'Blindex wordmark detail — the red e': 'Dettaglio del logotipo Blindex — la e rossa',
+    'Blindex mark': 'Marchio Blindex',
+    'Blindex compact variation': 'Variante compatta del logo Blindex',
+    'Blindex logo, negative': 'Logo Blindex in negativo',
+    'Blindex clear space': 'Area di rispetto del logo Blindex',
+    'Blindex business card mockup': 'Mockup del biglietto da visita Blindex',
+    'Blindex business card on concrete': 'Biglietto da visita Blindex su cemento',
+    'How do you make a technical product feel like a design choice? Approved by the client — launch pending. Brand identity · 2026. Stefania Lo Bianco, graphic designer.':
+      'Come trasformare un prodotto tecnico in una scelta di design? Approvato dal cliente, in attesa di lancio. Brand identity · 2026. Stefania Lo Bianco, graphic designer.',
+
     /* Page head */
     'Graphic designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to full-time roles, in-house or in a studio.':
       'Graphic designer a Roma. Da più di 8 anni tra editoria, branding, pubblicità e UX/UI. Disponibile per un ruolo a tempo pieno, in azienda o in studio.'
