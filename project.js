@@ -22,8 +22,9 @@
         '<a href="index.html#about" data-i18n>Manifesto</a>' +
       '</div>' +
       '<nav class="project-nav" aria-label="Projects" data-i18n-attr="aria-label">' +
-        '<a href="' + prev[0] + '.html" data-pt="fwd">← ' + prev[1] + '</a>' +
-        '<a href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>' +
+        '<a class="pn-prev" href="' + prev[0] + '.html" data-pt="fwd">← ' + prev[1] + '</a>' +
+        '<button type="button" class="footer-chevron pn-arrow" aria-label="Next section"><span class="fc-arrow material-symbols-outlined" aria-hidden="true" data-icon="keyboard_arrow_up"></span></button>' +
+        '<a class="pn-next" href="' + next[0] + '.html" data-pt="fwd">' + next[1] + ' →</a>' +
       '</nav>' +
       '<div class="footer-group">' +
         '<a href="index.html#projects" data-i18n>Works</a>' +
@@ -69,7 +70,48 @@
     btn.addEventListener('click', function () { setMenu(!isOpen()); });
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setMenu(false); btn.focus(); } });
-    window.addEventListener('langchange', function () { btn.setAttribute('aria-label', tr(isOpen() ? 'Close menu' : 'Open menu')); });
+    window.addEventListener('langchange', function () { btn.setAttribute('aria-label', tr(isOpen() ? 'Close menu' : 'Open menu')); syncArrow(); });
+
+    // Phones: swipe left for the next project, right for the previous one
+    var sx = 0, sy = 0, st = 0, swipeOk = false;
+    document.addEventListener('touchstart', function (e) {
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+      swipeOk = e.touches.length === 1 && !isOpen() && !e.target.closest('input, textarea, [data-no-swipe]');
+      var el = e.target;
+      while (el && el !== document.body) { if (el.scrollWidth > el.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) { swipeOk = false; break; } el = el.parentElement; }
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (!swipeOk) return;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Date.now() - st > 700 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var link = footer.querySelector(dx < 0 ? '.pn-next' : '.pn-prev');
+      if (link) link.click();
+    }, { passive: true });
+
+    // Footer arrow: the three phases in turn (Idea, Execution, Outcome), then back to the top
+    var arrow = footer.querySelector('.pn-arrow');
+    var phases = [].slice.call(document.querySelectorAll('.project-gallery .phase'));
+    var nextY = function () {
+      var y = window.scrollY + 8, max = document.documentElement.scrollHeight - window.innerHeight;
+      for (var k = 0; k < phases.length; k++) {
+        var top = Math.min(phases[k].getBoundingClientRect().top + window.scrollY - 64, max);
+        if (top > y) return top;
+      }
+      return null;
+    };
+    function syncArrow() {
+      var up = nextY() === null;
+      arrow.classList.toggle('is-up', up);
+      arrow.setAttribute('aria-label', tr(up ? 'Back to top' : 'Next section'));
+    }
+    arrow.addEventListener('click', function () {
+      var y = nextY();
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: y === null ? 0 : y, behavior: smooth ? 'smooth' : 'auto' });
+    });
+    window.addEventListener('scroll', syncArrow, { passive: true });
+    window.addEventListener('load', syncArrow);
+    syncArrow();
     window.addEventListener('load', function () { btn.setAttribute('aria-label', tr('Open menu')); });
     var small = window.matchMedia('(max-width: 720px)');
     var onChange = function () { if (!small.matches && isOpen()) setMenu(false); };

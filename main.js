@@ -97,6 +97,9 @@
 
   // Intro: hold, then sweep once. Any input hands control back to the visitor.
   var HOLD = 1200, SWEEP = 1100, start = null;
+  // A reload always starts from the top, so the intro plays again (links with a #section still jump there)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash && !window.__ptArrived && window.name !== 'pt-frame') window.scrollTo(0, 0);
   var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   var embedded = window.name === 'pt-frame';
   var took = reduced || window.scrollY > 0 || !!location.hash || !!window.__ptArrived || embedded;
@@ -189,6 +192,7 @@
   function targetY(hash) {
     if (hash === '#top') return 0;
     if (hash === '#about') return aboutY();
+    if (hash === '#skills') return $('skills').getBoundingClientRect().top + window.scrollY - 64;
     if (hash === '#projects') return afterHeroEl.offsetTop + wrapEl.offsetTop + wrapEl.offsetHeight;
     if (hash === '#contact') return afterHeroEl.offsetTop + card.offsetTop + window.innerHeight * 0.12;
     return null;
@@ -203,7 +207,6 @@
       cancelGlide();
       var max = document.documentElement.scrollHeight - window.innerHeight;
       to = Math.min(Math.max(to, 0), max);
-      history.replaceState(null, '', hash);
       if (reduced) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
       var from = window.scrollY, dist = Math.abs(to - from);
       var dur = Math.min(Math.max(dist * 0.35, 600), 1400), t0 = null;
@@ -218,7 +221,7 @@
       return true;
   }
   // Footer arrow: glide to the next section; past the last one it turns up and goes back to the top
-  var nextBtn = $('footerNext'), ORDER = ['#about', '#projects', '#contact'];
+  var nextBtn = $('footerNext'), ORDER = ['#about', '#skills', '#projects', '#contact'];
   function nextHash() {
     var y = window.scrollY + 8, max = document.documentElement.scrollHeight - window.innerHeight;
     for (var i = 0; i < ORDER.length; i++) if (Math.min(targetY(ORDER[i]), max) > y) return ORDER[i];
