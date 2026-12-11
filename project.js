@@ -28,7 +28,7 @@
       '<div class="footer-group">' +
         '<a href="index.html#projects" data-i18n>Works</a>' +
         '<a href="index.html#contact" data-i18n>Contact</a>' +
-        '<span class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label"><button type="button" data-lang-set="en">English</button><span aria-hidden="true"> / </span><button type="button" data-lang-set="it">Italiano</button></span>' +
+        '<span class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label"><button type="button" data-lang-set="en" lang="en" aria-label="English">EN</button><span aria-hidden="true"> / </span><button type="button" data-lang-set="it" lang="it" aria-label="Italiano">IT</button></span>' +
       '</div>' +
       '<button type="button" class="footer-chevron menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">' +
         '<span class="fc-burger" aria-hidden="true"><i></i><i></i><i></i></span>' +

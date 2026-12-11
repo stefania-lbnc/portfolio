@@ -110,8 +110,6 @@
     'Concept, logo, brand guidelines': 'Concept, logo, linee guida del marchio',
     'Blindex makes custom roller blinds for offices, hotels, and commercial spaces — moving smoothly, quietly, always controlled. That gesture became the foundation for the logo, the tone, the palette: Dynamic Flow. The “e” carries the concept, its shape echoing the scrolling motion of a blind.':
       'Blindex produce tende a rullo su misura per uffici, hotel e spazi commerciali: si muovono in modo fluido, silenzioso, sempre controllato. Da quel gesto nascono il logo, il tono e la palette: Dynamic Flow. La “e” porta il concetto, con una forma che richiama il movimento di una tenda che si avvolge.',
-    'Blindex makes custom roller blinds for offices, hotels, and commercial spaces — moving smoothly, quietly, always controlled. That gesture became the foundation for the logo, the tone, the palette: Dynamic Flow. The l and i join into a window with its blind; the “e” echoes the scrolling motion.':
-      'Blindex produce tende a rullo su misura per uffici, hotel e spazi commerciali: si muovono in modo fluido, silenzioso, sempre controllato. Da quel gesto nascono il logo, il tono e la palette: Dynamic Flow. La l e la i formano una finestra con la sua tenda; la “e” richiama il movimento che si avvolge.',
     'Deep Black and Ardesia Red anchor the palette; Comfortaa sets the tone for titles, Source Sans Pro keeps the rest clean and unobtrusive.':
       'Nero Profondo e Rosso Ardesia reggono la palette; Comfortaa dà il tono ai titoli, Source Sans Pro tiene il resto pulito e discreto.',
     'One letter does all the work.': 'Tutto il lavoro lo fa una lettera.',
