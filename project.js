@@ -72,6 +72,22 @@
     window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setMenu(false); btn.focus(); } });
     window.addEventListener('langchange', function () { btn.setAttribute('aria-label', tr(isOpen() ? 'Close menu' : 'Open menu')); syncArrow(); });
 
+    // Phones: swipe left for the next project, right for the previous one
+    var sx = 0, sy = 0, st = 0, swipeOk = false;
+    document.addEventListener('touchstart', function (e) {
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+      swipeOk = e.touches.length === 1 && !isOpen() && !e.target.closest('input, textarea, [data-no-swipe]');
+      var el = e.target;
+      while (el && el !== document.body) { if (el.scrollWidth > el.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) { swipeOk = false; break; } el = el.parentElement; }
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (!swipeOk) return;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Date.now() - st > 700 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var link = footer.querySelector(dx < 0 ? '.pn-next' : '.pn-prev');
+      if (link) link.click();
+    }, { passive: true });
+
     // Footer arrow: the three phases in turn (Idea, Execution, Outcome), then back to the top
     var arrow = footer.querySelector('.pn-arrow');
     var phases = [].slice.call(document.querySelectorAll('.project-gallery .phase'));
