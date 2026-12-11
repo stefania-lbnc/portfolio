@@ -114,7 +114,6 @@
       'Nero Profondo e Rosso Ardesia reggono la palette; Comfortaa dà il tono ai titoli, Source Sans Pro tiene il resto pulito e discreto.',
     'One letter does all the work.': 'Tutto il lavoro lo fa una lettera.',
     'The window hides in the l and i. The movement, in the e.': 'Nella l e nella i si nasconde la finestra. Nella e, il movimento.',
-    'Mark, compact variation, negative.': 'Marchio, variante compatta, negativo.',
     'Warm enough to feel human.': 'Calda quanto basta per sembrare umana.',
     'From the brand guidelines: clear space.': 'Dalle linee guida: l’area di rispetto.',
     'Brand in use: business cards.': 'Il marchio in uso: biglietti da visita.',
@@ -223,6 +222,11 @@
     "Frimm Real Estate logo": "Logo Frimm Real Estate",
     "Frimm brochure mockup": "Mockup della brochure Frimm",
     "Frimm business card mockup": "Mockup del biglietto da visita Frimm",
+    "Mark and compact variation, positive and negative.": "Marchio e variante compatta, in positivo e in negativo.",
+    "The logo in negative.": "Il logo in negativo.",
+    "Blindex compact variation, negative": "Variante compatta del logo Blindex in negativo",
+    "Frimm Gruppo logo, negative": "Logo Frimm Gruppo in negativo",
+    "The group logo, in negative.": "Il logo del gruppo, in negativo.",
     "One group, many branches, one hand. In use across the agency's branch network. Logo · 2017. Stefania Lo Bianco, graphic designer.": "Un gruppo, tante agenzie, una sola mano. In uso in tutte le agenzie della rete. Logo · 2017. Stefania Lo Bianco, graphic designer.",
 
     /* Page head */
