@@ -168,6 +168,14 @@
 .project-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; background: var(--paper); padding: 1.2rem var(--side); display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; border-top: 1px solid rgba(17, 14, 3, 0.12); }
 .project-footer a { font-size: 0.75rem; }
 .project-nav, .footer-group { display: flex; gap: 2rem; align-items: center; }
+/* Project footer: the middle block stays put on every page, so "next" is always under the same spot */
+.project-footer { display: grid; grid-template-columns: 1fr auto 1fr; }
+.project-footer > .footer-group:first-child { justify-self: start; }
+.project-footer > .footer-group:last-of-type { justify-self: end; }
+.project-nav { display: grid; grid-template-columns: 11rem auto 11rem; gap: 1.2rem; }
+.project-nav .pn-prev { justify-self: end; }
+.project-nav .pn-next { justify-self: start; }
+.project-footer .pn-arrow { color: inherit; }
 
 /* Short texts: balanced lines, so no word sits alone on the last line */
 .big-p, .facts span + span, .work-disc span { text-wrap: balance; }
