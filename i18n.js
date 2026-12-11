@@ -209,7 +209,7 @@
     "Workshop ideation board": "Lavagna di ideazione del workshop",
     "Workshop report layout": "Impaginazione del report del workshop",
     "How can we involve African youth in heritage? Printed and used at the event. Poster · 2018. Stefania Lo Bianco, graphic designer.": "Il patrimonio africano, nelle mani dei giovani. Stampato e affisso all’evento. Poster · 2018. Stefania Lo Bianco, graphic designer.",
-    "How do you give every branch its own logo and keep one group?": "Un gruppo, tante agenzie, una sola mano.",
+    "How do many branches look like one group?": "Un gruppo, tante agenzie, una sola mano.",
     "FRIMM — via Walk In Advertising": "FRIMM — tramite Walk In Advertising",
     "Group and Real Estate logos, brochure cover, business cards": "Loghi Gruppo e Real Estate, copertina della brochure, biglietti da visita",
     "FRIMM is a real estate agency working across the group and its individual branches — each with its own logo, built from the same core identity.": "FRIMM è un’agenzia immobiliare che lavora come gruppo e attraverso le singole agenzie, ognuna con il proprio logo, costruito sulla stessa identità di base.",
@@ -227,7 +227,7 @@
     "Blindex compact variation, negative": "Variante compatta del logo Blindex in negativo",
     "Frimm Gruppo logo, negative": "Logo Frimm Gruppo in negativo",
     "The group logo, in negative.": "Il logo del gruppo, in negativo.",
-    "How do you give every branch its own logo and keep one group? In use across the agency's branch network. Logo · 2017. Stefania Lo Bianco, graphic designer.": "Un gruppo, tante agenzie, una sola mano. In uso in tutte le agenzie della rete. Logo · 2017. Stefania Lo Bianco, graphic designer.",
+    "How do many branches look like one group? In use across the agency's branch network. Logo · 2017. Stefania Lo Bianco, graphic designer.": "Un gruppo, tante agenzie, una sola mano. In uso in tutte le agenzie della rete. Logo · 2017. Stefania Lo Bianco, graphic designer.",
 
     /* Page head */
     'Graphic designer in Rome. 8+ years in editorial, branding, advertising and UX/UI. Open to full-time roles, in-house or in a studio.':
